@@ -7,7 +7,13 @@
  *   SPIKE_CHANNEL    channel ID, e.g. C0123456789
  *   UPDATE_MODE      none | response_url | chat_update   (default: none)
  *   RETURN_MODE      text | nothing                      (default: text)
+ *   SPIKE_LOG        written by doPost (last 20 entries); read with dumpLog(), reset with clearLog()
  */
+
+// Executions page shows no logs for anonymous web app calls,
+// so the last N log entries are also kept in Script Property SPIKE_LOG.
+const LOG_KEY = 'SPIKE_LOG';
+const LOG_MAX_ENTRIES = 20;
 
 function doPost(e) {
   const receivedAt = Date.now();
@@ -16,13 +22,14 @@ function doPost(e) {
   const returnMode = props.getProperty('RETURN_MODE') || 'text';
 
   // Check 4: what does the event object expose? (headers?)
-  console.log(JSON.stringify({
+  const eventKeys = {
     tag: 'event_keys',
     keys: Object.keys(e || {}),
     postDataKeys: e && e.postData ? Object.keys(e.postData) : null,
     parameterKeys: e && e.parameter ? Object.keys(e.parameter) : null,
     hasHeaders: !!(e && e.headers),
-  }));
+  };
+  console.log(JSON.stringify(eventKeys));
 
   let payload = null;
   try {
@@ -45,14 +52,22 @@ function doPost(e) {
   }
 
   const finishedAt = Date.now();
-  console.log(JSON.stringify({
+  const timing = {
     tag: 'timing',
     updateMode: updateMode,
     returnMode: returnMode,
     actionId: action ? action.action_id : null,
     slackClickToReceiveMs: actionTs ? receivedAt - actionTs : null,
     processingMs: finishedAt - receivedAt,
-  }));
+  };
+  console.log(JSON.stringify(timing));
+
+  // processingMs above excludes this write; the Executions "duration" includes it.
+  saveLog_(props, {
+    at: new Date(receivedAt).toISOString(),
+    eventKeys: eventKeys,
+    timing: timing,
+  });
 
   if (returnMode === 'nothing') return;
   return ContentService.createTextOutput('');
@@ -85,6 +100,31 @@ function updateViaChatUpdate_(payload, action) {
     muteHttpExceptions: true,
   });
   console.log('chat.update: ' + res.getContentText());
+}
+
+function saveLog_(props, entry) {
+  try {
+    const logs = JSON.parse(props.getProperty(LOG_KEY) || '[]');
+    logs.push(entry);
+    props.setProperty(LOG_KEY, JSON.stringify(logs.slice(-LOG_MAX_ENTRIES)));
+  } catch (err) {
+    console.error('saveLog failed: ' + err);
+  }
+}
+
+/** Run from the editor: prints stored logs to the editor's execution log. */
+function dumpLog() {
+  const logs = JSON.parse(PropertiesService.getScriptProperties().getProperty(LOG_KEY) || '[]');
+  console.log('entries: ' + logs.length);
+  logs.forEach(function (entry) {
+    console.log(JSON.stringify(entry));
+  });
+}
+
+/** Run from the editor: clears stored logs before starting the next test. */
+function clearLog() {
+  PropertiesService.getScriptProperties().deleteProperty(LOG_KEY);
+  console.log('cleared');
 }
 
 function resultText_(payload, action) {
