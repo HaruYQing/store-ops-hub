@@ -2,7 +2,7 @@
 
 > 格式固定為以下五段，更新時機見 `CLAUDE.md`。專案背景見 `docs/context.md`，協作方式見 `docs/collaboration.md`。
 > 「上次完成」只保留最近一次 session 的成果，更新時覆寫；更早的歷史看 `git log`。
-> 最後更新：2026-11-27
+> 最後更新：2026-11-28
 
 ## 目前階段（MVP / Phase 2）
 
@@ -10,15 +10,9 @@
 
 ## 上次完成（引用 FRD 編號）
 
-2026-11-27 session：
-- FRD 升為 v0.2：各需求加上階段標籤，MVP 為 FR-B1〜B3、NFR-03、NFR-06、NFR-07，其餘為 Phase 2
-- 新增 `docs/roadmap.md`、`docs/adr/000-mvp-gas-only.md`（提案中，等待 spike 結果）
-- 舊 handoff 內容拆到 `docs/context.md`、`docs/collaboration.md`、`docs/doc-conventions.md`；新增 `docs/git-conventions.md`
-- `git init`，以 `.gitattributes` 統一 LF；commit message 改為英文、不加 AI 署名
-- 以「新 session 能否看懂」為標準 review 全部文件並補強規則（handoff 更新方式、Phase 2 不寫文件、spike 程式碼不延用、roadmap 依賴欄）
-- Spike（NFR-03、FR-B2）實測 T1〜T6 完成：#1〜#3 通過（#2 冷啟動附風險），#4 讀不到 header ❌。結果寫入 `spikes/slack-gas-button/README.md` §4 與 ADR-000「スパイク結果」
-  - 實測中發現「執行項目」看不到 Web App 的 log，`Code.gs` 改為把 log 存進指令碼屬性 `SPIKE_LOG`（`dumpLog`／`clearLog`）
-- 簽章驗證的替代方案：Haru 選擇 A（verification token＋payload 檢查），寫進 ADR-000，狀態改為已核准。選項 C（中繼服務）列為 Phase 2 的 ADR-002 候選
+2026-11-28 session：
+- 整理 `docs/`：規範文件移到 `docs/conventions/`（`doc-conventions.md` → `doc.md`、`git-conventions.md` → `git.md`），`collaboration.md` 維持在 `docs/` 第一層
+- 同步更新 `CLAUDE.md`、`docs/context.md`、`docs/conventions/doc.md`（含第 6 節目錄樹）中的路徑
 
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 

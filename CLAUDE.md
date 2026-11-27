@@ -20,7 +20,7 @@
 - Commit message 一律用英文，格式採 Conventional Commits
 - **不加 `Co-Authored-By` 或任何 AI 署名 trailer**
 - commit 前先問 Haru，除非該次指示明確要求 commit
-- 詳細規範見 `docs/git-conventions.md`
+- 詳細規範見 `docs/conventions/git.md`
 
 ## 文件索引
 
@@ -30,8 +30,8 @@
 - 架構決策：docs/adr/
 - 專案背景與 JD：docs/context.md
 - 協作偏好：docs/collaboration.md
-- 文件格式規範：docs/doc-conventions.md（寫文件前先讀）
-- Git 規範：docs/git-conventions.md（commit 前先讀）
+- 文件格式規範：docs/conventions/doc.md（寫文件前先讀）
+- Git 規範：docs/conventions/git.md（commit 前先讀）
 - 技術驗證：spikes/
 - 進度：GitHub Issues / Projects（尚未建立）
 
