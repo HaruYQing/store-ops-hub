@@ -40,6 +40,7 @@ recorded only, without an approval message.
 ## 2. 何時 commit
 
 - **commit 前先問 Haru**，除非 Haru 在該次指示中明確要求 commit
+- session 結束前問 Haru 要不要 commit；沒有 commit 的話，在 `docs/handoff.md`「目前階段」註明「有未 commit 的變更」
 - 一個 commit 只做一件有意義的事（一條需求、一個決策、一次文件整理）
 - 和該變更相關的 `docs/handoff.md` 更新，放在同一個 commit
 - commit 前確認沒有憑證（NFR-06）：token、Signing Secret、Web App `/exec` URL 都不能進 repo
