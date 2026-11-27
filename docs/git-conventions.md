@@ -44,6 +44,7 @@ recorded only, without an approval message.
 - 一個 commit 只做一件有意義的事（一條需求、一個決策、一次文件整理）
 - 和該變更相關的 `docs/handoff.md` 更新，放在同一個 commit
 - commit 前確認沒有憑證（NFR-06）：token、Signing Secret、Web App `/exec` URL 都不能進 repo
+- Slack 的 workspace / App / channel ID、GAS 的部署 ID、試算表 ID 也不進 repo，由 Haru 自行保管；文件裡只記「已建立 / 已部署」等狀態
 
 ---
 
