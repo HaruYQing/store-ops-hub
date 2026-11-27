@@ -1,0 +1,21 @@
+# Credentials (NFR-06)
+.env
+.env.*
+!.env.example
+.clasprc.json
+*.pem
+*-service-account*.json
+
+# Dependencies / build
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json

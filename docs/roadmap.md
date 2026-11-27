@@ -1,0 +1,77 @@
+# Roadmap
+
+> 只寫範圍與順序，需求細節一律引用 `docs/frd.md` 的編號，不在這裡重寫。
+> 最後更新：2026-11-27
+
+```
+ 11/27 (Fri)       11/28-11/30            12/1 (Tue)     12/2 (Wed) 16:00
+ planning docs --> spike + MVP build --> MVP freeze --> interview demo --> Phase 2
+```
+
+---
+
+## 1. MVP（2026-12-01 前完成）
+
+**目標：** 跑通高額收購審批流程（模組 B），作為面試 Demo。
+
+```
+[Staff] --Google Form--> GAS --> Sheet (record + request ID)
+                          |
+                          '--> Slack (AM) [Approve / Reject / Negotiate]
+                                   |
+                     click --> GAS doPost --> Sheet + notify staff
+```
+
+### 範圍
+
+| 類別 | 編號 |
+|---|---|
+| 功能需求 | FR-B1、FR-B2、FR-B3 |
+| 非功能需求 | NFR-03、NFR-06、NFR-07 |
+
+技術方針：`docs/adr/000-mvp-gas-only.md`
+
+### MVP 相對 FRD 的簡化（Phase 2 補完）
+
+| 編號 | MVP 的做法 | 與 FRD 的差異 |
+|---|---|---|
+| FR-B1 | 用 Google Form 申請 | FRD 要求在 Slack 上開表單；不含照片 |
+| FR-B2 | 「議價」按鈕只記錄為「需議價」 | 不輸入新金額 |
+| FR-B3 | 審批紀錄寫入 Sheet | 不記錄議價的金額變更；紀錄可被編輯（NFR-01 未達成） |
+| NFR-03 | GAS 同步處理，3 秒內含處理時間 | 依 spike 結果確認 |
+
+### 實作順序
+
+日期為暫定。
+
+| # | 步驟 | 對應 | 暫定日 |
+|---|---|---|---|
+| 0 | 規劃文件 review → `git init` → 首次 commit | — | 11/27 |
+| 1 | Spike 實測與判定，結果寫入 ADR-000 | NFR-03、FR-B2 | 11/28 |
+| 2 | Sheet 結構（申請、審批紀錄）與設定值（門檻 FRD Q1） | FR-B1、FR-B3 | 11/28 |
+| 3 | Google Form → GAS：產生申請編號、寫入 Sheet | FR-B1 | 11/29 |
+| 4 | 達門檻 → 發送三按鈕訊息給區經理；未達門檻只記錄 | FR-B2 | 11/29 |
+| 5 | 按鈕 → `doPost`：寫入審批紀錄、更新原訊息、通知申請人 | FR-B3、NFR-03 | 11/30 |
+| 6 | Demo 準備：樣本資料、Demo 腳本、錄影備案 | — | 12/1 |
+
+---
+
+## 2. Phase 2（MVP 之後）
+
+優先順序：先補完 B，再做 A，最後做 C。理由：JD 的核心是 GWS + Slack API，B 技術含量最高、是面試主打；Zapier/Make（C）屬加分條件。
+
+| 順序 | 項目 | 對應 |
+|---|---|---|
+| 1 | 補完 MVP 的簡化：Slack 上的申請表單與照片、議價金額、審批紀錄不可竄改 | FR-B1、FR-B2、FR-B3、NFR-01 |
+| 2 | 審批服務正式選型（簽章驗證、非同步處理），可能取代 ADR-000 | ADR-002、NFR-03 |
+| 3 | 升級通知、照片辨識 | FR-B4、FR-B5 |
+| 4 | 模組 A：店舖日報 | FR-A1〜A4 |
+| 5 | 模組 C：收購預約 | FR-C1〜C4 |
+| 6 | 橫切關注點：權限、錯誤通知、中日雙語 | NFR-02、NFR-04、NFR-05 |
+
+### Phase 2 的文件與管理工作
+
+- 正式 ADR：001 日報、002 審批服務、003 預約、橫切關注點（素材見 `docs/context.md` §4）
+- `docs/design.md`（語言待定）
+- FRD 定版 v1.0，試做一次 Google Docs 同步
+- FR 轉 GitHub Issues，設定 Projects
