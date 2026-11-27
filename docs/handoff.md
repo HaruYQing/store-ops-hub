@@ -13,7 +13,8 @@
 - 新增 `docs/roadmap.md`、`docs/adr/000-mvp-gas-only.md`（提案中，等待 spike 結果）
 - 舊 handoff 內容拆到 `docs/context.md`、`docs/collaboration.md`、`docs/doc-conventions.md`
 - Spike（NFR-03、FR-B2）：官方文件查證與測試程式完成，**實測尚未進行**
-- Haru review 完規劃文件，`git init` 並完成首次 commit（roadmap 步驟 0）
+- Haru review 完規劃文件，`git init` 並完成首次 commit（roadmap 步驟 0）；以 `.gitattributes` 統一 LF
+- 新增 `docs/git-conventions.md`：commit message 用英文、不加 `Co-Authored-By`、commit 前先問 Haru
 
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 

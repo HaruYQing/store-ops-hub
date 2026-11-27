@@ -1,0 +1,68 @@
+# Git 規範
+
+> 給 Claude Code 與 Haru 共同遵守。最重要的規則同時寫在 `CLAUDE.md`，確保每個 session 都會讀到。
+
+---
+
+## 1. Commit message
+
+- **一律用英文**
+- **不加 `Co-Authored-By` 或任何 AI 署名 trailer**
+- 格式採 [Conventional Commits](https://www.conventionalcommits.org/)：
+
+```
+<type>(<scope>): <summary>
+
+<body: why, not what — optional>
+
+<footer: Closes #n — optional>
+```
+
+| 欄位 | 規則 |
+|---|---|
+| type | `feat` 新功能、`fix` 修正、`docs` 文件、`refactor` 重構、`test` 測試、`chore` 雜項（設定、工具）、`spike` 技術驗證 |
+| scope | 可省略。模組用 `b-approval`、`a-report`、`c-reservation`；文件用 `frd`、`adr`、`roadmap`、`handoff` |
+| summary | 祈使句、小寫開頭、不加句號、72 字元以內。例：`add request ID generation` |
+| body | 說明「為什麼」。實作需求時引用 FR / NFR 編號，例：`Implements FR-B1.` |
+| footer | 有 GitHub Issue 之後，寫 `Closes #n` |
+
+範例：
+
+```
+feat(b-approval): post approval buttons to area manager
+
+Implements FR-B2. Requests below the threshold (FRD Q1) are
+recorded only, without an approval message.
+```
+
+---
+
+## 2. 何時 commit
+
+- **commit 前先問 Haru**，除非 Haru 在該次指示中明確要求 commit
+- 一個 commit 只做一件有意義的事（一條需求、一個決策、一次文件整理）
+- 和該變更相關的 `docs/handoff.md` 更新，放在同一個 commit
+- commit 前確認沒有憑證（NFR-06）：token、Signing Secret、Web App `/exec` URL 都不能進 repo
+
+---
+
+## 3. 分支
+
+| 階段 | 做法 | 理由 |
+|---|---|---|
+| MVP | 直接在 `main` commit | 一個人開發、尚未設定 remote 與 Issues，分支只會增加負擔 |
+| Phase 2 | 一張 Issue 一個分支（`feat/fr-b4-escalation`），一個 PR 對應一張 Issue | 對應 `docs/context.md` §3 的 Issues / Projects 流程 |
+
+---
+
+## 4. 禁止事項
+
+- 不 `push --force`、不改寫已 push 的歷史
+- 不跳過 hooks（`--no-verify`）
+- 不 commit `.gitignore` 排除的檔案
+
+---
+
+## 5. 換行
+
+- 由 `.gitattributes` 統一為 LF，不要另外修改 `core.autocrlf` 的行為
