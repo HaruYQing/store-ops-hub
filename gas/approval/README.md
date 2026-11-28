@@ -1,0 +1,96 @@
+# gas/approval：高額收購審批（MVP）
+
+> 模組 B 的 GAS 專案，綁定一份試算表。技術方針見 `docs/adr/000-mvp-gas-only.md`，範圍與順序見 `docs/roadmap.md`。
+> clasp 的操作規則見 `docs/conventions/git.md` §4（push 與部署一律由 Haru 手動執行）。
+
+---
+
+## 1. 資料流
+
+```
+Google Form --> [form responses]   raw, Google-managed, never edited by code
+                     |
+                onFormSubmit (GAS)
+                     v
+                [申請]       one row per request, current status   (FR-B1, FR-B2)
+                     |
+           button --> doPost
+                     v
+                [承認記録]   append-only decision log              (FR-B3)
+
+                [設定] [承認者] [スタッフ]   config, read by code
+```
+
+---
+
+## 2. 工作表
+
+工作表名稱與欄位標題用**日文**（面試以日文進行）。程式碼只透過 `config.js` 的 `SHEETS`、`COLUMNS` 存取，改標題時只改那裡。
+
+### 申請（每筆申請一列，保存目前狀態）
+
+| 欄位 | 內容 | 對應 |
+|---|---|---|
+| 申請番号 | `B-YYYYMMDD-NNN`，當日流水號 | FR-B1 |
+| 申請日時 | 表單送出時間 | FR-B1 |
+| 店舗 | 店名 | FR-B1 |
+| 申請者 | 店員名稱（表單下拉選單） | FR-B1、FR-B3 |
+| ブランド | | FR-B1 |
+| 品目 | | FR-B1 |
+| 商品状態 | | FR-B1 |
+| 提示金額 | NT$ | FR-B1、FR-B2 |
+| 承認要否 | 達門檻為「要」，未達為「不要」 | FR-B2 |
+| 承認ステータス | `記録のみ`／`承認待ち`／`承認`／`却下`／`要交渉` | FR-B2、FR-B3 |
+| Slackメッセージ | 審批訊息的 `ts`，更新原訊息時使用 | FR-B3 |
+
+### 承認記録（每次判斷新增一列，只增不改）
+
+| 欄位 | 內容 | 對應 |
+|---|---|---|
+| 申請番号 | | FR-B3 |
+| 判断 | `承認`／`却下`／`要交渉` | FR-B3 |
+| 判断者 | 審批人名稱 | FR-B3 |
+| 判断者SlackID | | FR-B3 |
+| 判断日時 | | FR-B3 |
+
+- MVP 不記錄議價的金額變更（見 roadmap「MVP 相對 FRD 的簡化」）
+- 只增不改是為 Phase 2 的 NFR-01 預留方向；MVP 的試算表仍可被手動編輯
+
+### 設定（項目／值／說明）
+
+| 項目 | 預設值 | 說明 |
+|---|---|---|
+| 承認閾値 | 30000 | 提示金額達此值才送審（FRD Q1） |
+| 通知チャンネル | （空白，Haru 填入） | 審批訊息與結果發送的 Slack channel ID |
+
+機密（Bot token、verification token）不放這裡，放指令碼屬性。
+
+### 承認者（ADR-000 檢查 #2：只有名單內的人能審批）
+
+| 名前 | SlackユーザーID |
+|---|---|
+
+### スタッフ（申請者 → Slack ID，用來在結果訊息中 @提及申請人）
+
+| 名前 | 店舗 | SlackユーザーID |
+|---|---|---|
+
+店名（虛構）：台北本店、新竹店、台中店。
+
+---
+
+## 3. 檔案
+
+| 檔案 | 負責 |
+|---|---|
+| `appsscript.json` | manifest（時區 `Asia/Taipei`、V8） |
+| `config.js` | 工作表名稱、欄位位置、狀態值等常數 |
+| `setup.js` | `setupSheets()`：建立工作表與標題，可重複執行 |
+
+---
+
+## 4. 初次設定（Haru 手動）
+
+1. `clasp show-file-status` 確認要上傳的檔案 → `clasp push`
+2. 在 GAS 編輯器執行 `setupSheets`（第一次會要求試算表的存取權限）
+3. 打開試算表，在「承認者」「スタッフ」填入名稱與 Slack user ID，在「設定」填入通知 channel ID

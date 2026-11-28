@@ -13,6 +13,7 @@
 | `docs/design.md` | 未定（傾向與 ADR 相同） | 撰寫前先問 Haru |
 | `README.md` | 中日對照 | 專案入口 |
 | `docs/roadmap.md`、`docs/handoff.md`、`docs/context.md`、`docs/collaboration.md`、`docs/conventions/git.md`、本文件 | 繁體中文 | 內部工作文件 |
+| `gas/*/README.md` | 繁體中文（工作表名稱、欄位等畫面上的文字照實際的日文寫） | 內部實作說明 |
 | Commit message | 英文 | 見 `docs/conventions/git.md` |
 
 - **一律不使用簡體中文**

@@ -19,11 +19,17 @@
 - 查證 clasp 官方文件：目前為 3.x，需要 Node.js ≥ 22；指令已改名（`create-script`、`update-deployment` 等）
 - Haru 升級 Node 22、在 Git Bash 安裝 clasp 並登入（PowerShell 的執行原則會擋 `npm.ps1`，因此 clasp 一律在 Git Bash 執行）
 - 在 `gas/approval/` 執行 `clasp create-script --type sheets`：**會同時建立一份新的試算表**並綁定。新增 `.clasp.json.example`（`.clasp.json` 已確認被 git 忽略）
+- `appsscript.json` 時區改為 `Asia/Taipei`，Haru 已 `clasp push`
+- 規則補充：Claude 可在本機讀取各種 ID，但絕不公開到 GitHub 或任何第三方服務（`docs/conventions/git.md` §2）
+- Sheet 結構定案（設計見 `gas/approval/README.md`）：申請／承認記録／設定／承認者／スタッフ五張工作表，標題用日文；非機密設定放「設定」工作表；申請編號 `B-YYYYMMDD-NNN`；申請人用表單下拉選單選擇，結果在頻道 @提及（待決 #2 選 a）
+- 新增 `config.js`（常數）、`setup.js`（`setupSheets()`），Haru review 通過，Claude 已 `clasp push`
+- 分工調整：`clasp push` 改由 Claude 執行（review 後），部署仍由 Haru 執行（`docs/conventions/git.md` §4）
 
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. Haru 執行 `clasp push`，把時區 `Asia/Taipei` 套用到 GAS（`appsscript.json` 已修改）
-2. 實測綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表（待決 #3）：Haru 安裝 clasp、`clasp login`、開啟 Apps Script API，再建立 `gas/approval/`
+1. Haru 在編輯器執行 `setupSheets` → 在「承認者」「スタッフ」「設定」填值（roadmap 步驟 2）
+2. Google Form → GAS：產生申請編號、寫入「申請」（FR-B1；roadmap 步驟 3）
+3. 實測綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表（待決 #3）：Haru 安裝 clasp、`clasp login`、開啟 Apps Script API，再建立 `gas/approval/`
 3. Sheet 結構與設定值（FR-B1、FR-B3；roadmap 步驟 2）
 
 ## 卡關與待決事項（需要我決定的事放這裡）
@@ -31,7 +37,7 @@
 | # | 事項 | 現況 / 建議 |
 |---|---|---|
 | 1 | `token` 欄位是否仍有送出 | ADR-000 選項 A 的前提，尚未確認。roadmap 步驟 5 實作時確認；若已不送，停下來回報 Haru，不自動改用 B |
-| 2 | FR-B3「通知申請人」的方式 | Google Form 沒有申請人的 Slack 身分。可能做法：表單加一欄填 Slack 名稱，或把結果發到門市頻道並標示申請編號。spike 發現 `chat.update` 會觸發提及通知（推測），可一併考慮。roadmap 步驟 5 前決定 |
+| 2 | 表單與 Slack 訊息的語言 | 工作表已定為日文優先。表單文字與 Slack 訊息是否也只用日文（NFR-05 雙語屬 Phase 2）？roadmap 步驟 3 前決定，建議同樣日文優先 |
 | 3 | 綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表 | 未實測。roadmap 步驟 2 寫第一支程式時一併確認；不行的話改用 `openById`（ID 存指令碼屬性） |
 | 4 | MVP 的 Slack App | 沿用 spike 的 `spike-approval`，或另外建立 MVP 用的 App。建立 spike App 時一併考慮 |
 | 5 | roadmap 暫定日期 | 請 Haru 確認是否可行 |
