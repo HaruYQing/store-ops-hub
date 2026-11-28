@@ -45,6 +45,7 @@ recorded only, without an approval message.
 - 和該變更相關的 `docs/handoff.md` 更新，放在同一個 commit
 - commit 前確認沒有憑證（NFR-06）：token、Signing Secret、Web App `/exec` URL 都不能進 repo
 - Slack 的 workspace / App / channel ID、GAS 的部署 ID、試算表 ID 也不進 repo，由 Haru 自行保管；文件裡只記「已建立 / 已部署」等狀態
+  - Claude 可以在本機讀取這些 ID（例如 `.clasp.json`），但**絕對不可以公開**：不寫進 repo、不 push 到 GitHub、不傳給任何第三方服務
 
 ---
 
@@ -63,8 +64,10 @@ recorded only, without an approval message.
 - 一個 GAS 專案對應一個目錄：MVP 為 `gas/approval/`。clasp 指令在該目錄下執行（`.clasp.json` 在同一層）
 - clasp 與 npm 指令在 **Git Bash** 執行：Haru 的 PowerShell 執行原則會擋下 `npm.ps1`、`clasp.ps1`，不為此放寬安全設定
 - `.clasp.json` 含 scriptId，不進 repo（已在 `.gitignore`）；commit `.clasp.json.example` 當範本
-- **`clasp push` 與部署一律由 Haru 手動執行。** Claude 只修改 repo 裡的檔案，並告知 Haru 何時需要 push、何時需要部署
-  - clasp 使用 Haru 的 Google 帳號授權，Claude 不執行任何會改動 GAS 專案的 clasp 指令
+- **`clasp push` 由 Claude 執行，部署一律由 Haru 手動執行**（2026-11-28 由「兩者皆 Haru」改為此分工）
+  - push 前：Claude 先執行 `clasp show-file-status`，確認上傳清單只有預期的檔案；Haru review 過程式碼並同意後才 push
+  - clasp 使用 Haru 的 Google 帳號授權。Claude 只執行 `show-file-status` 與 `push`，不執行部署（`create-deployment`、`update-deployment`）或其他會改動 GAS 專案設定的指令
+  - 需要部署時，Claude 告知 Haru 並附上指令
 - `clasp push` 會用本機檔案**整個取代**線上專案的程式碼，執行前要先 commit 或至少確認 diff
 - push 只更新 GAS 的 HEAD；Slack 呼叫的 `/exec` 要部署新版本後才會改變
 
