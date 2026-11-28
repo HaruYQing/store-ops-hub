@@ -25,10 +25,16 @@
 - 新增 `config.js`（常數）、`setup.js`（`setupSheets()`），Haru review 通過，Claude 已 `clasp push`
 - 分工調整：`clasp push` 改由 Claude 執行（review 後），部署仍由 Haru 執行（`docs/conventions/git.md` §4）
 
+- Haru 執行 `setupSheets` 成功（編輯器中 `getActiveSpreadsheet()` 可取得綁定的試算表、時區為 Asia/Taipei），並在「承認者」「スタッフ」「設定」填值 → roadmap 步驟 2 完成
+
+- 表單決定：表單與 Slack 訊息只用日文；表單以程式建立（`setupForm`）；商品状態 S/A/B/C 四級；品目用下拉選單
+- 新增 `sheet.js`、`form.js`（`setupForm`、`handleFormSubmit`），以 mock 測過：申請編號依台北日期遞增、30000 剛好達門檻、金額非數字時拒絕。Haru review 通過，Claude 已 `clasp push`
+- Haru 執行 `setupForm` 並以表單送出未達／達門檻各一筆，「申請」工作表的申請編號、承認要否、ステータス皆正確 → roadmap 步驟 3 完成
+
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. Haru 在編輯器執行 `setupSheets` → 在「承認者」「スタッフ」「設定」填值（roadmap 步驟 2）
-2. Google Form → GAS：產生申請編號、寫入「申請」（FR-B1；roadmap 步驟 3）
+1. 決定 MVP 的 Slack App（待決 #4）與申請編號的告知方式（待決 #2）
+2. 達門檻 → Slack 三按鈕訊息；同時以 Slack 告知申請者申請編號（FR-B1、FR-B2；roadmap 步驟 4）
 3. 實測綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表（待決 #3）：Haru 安裝 clasp、`clasp login`、開啟 Apps Script API，再建立 `gas/approval/`
 3. Sheet 結構與設定值（FR-B1、FR-B3；roadmap 步驟 2）
 
@@ -37,7 +43,7 @@
 | # | 事項 | 現況 / 建議 |
 |---|---|---|
 | 1 | `token` 欄位是否仍有送出 | ADR-000 選項 A 的前提，尚未確認。roadmap 步驟 5 實作時確認；若已不送，停下來回報 Haru，不自動改用 B |
-| 2 | 表單與 Slack 訊息的語言 | 工作表已定為日文優先。表單文字與 Slack 訊息是否也只用日文（NFR-05 雙語屬 Phase 2）？roadmap 步驟 3 前決定，建議同樣日文優先 |
+| 2 | FR-B1「申請編號顯示給申請者」的做法 | Google Form 的確認畫面無法顯示動態編號。建議在步驟 4 以 Slack 訊息 @提及申請者並附上編號（未達門檻的申請也通知）。已先寫進 roadmap 的簡化表，待 Haru 確認 |
 | 3 | 綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表 | 未實測。roadmap 步驟 2 寫第一支程式時一併確認；不行的話改用 `openById`（ID 存指令碼屬性） |
 | 4 | MVP 的 Slack App | 沿用 spike 的 `spike-approval`，或另外建立 MVP 用的 App。建立 spike App 時一併考慮 |
 | 5 | roadmap 暫定日期 | 請 Haru 確認是否可行 |

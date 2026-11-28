@@ -84,8 +84,25 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 | 檔案 | 負責 |
 |---|---|
 | `appsscript.json` | manifest（時區 `Asia/Taipei`、V8） |
-| `config.js` | 工作表名稱、欄位位置、狀態值等常數 |
+| `config.js` | 工作表名稱、欄位位置、狀態值、表單題目與選項等常數 |
 | `setup.js` | `setupSheets()`：建立工作表與標題，可重複執行 |
+| `sheet.js` | 讀取「設定」「スタッフ」等工作表的共用函式 |
+| `form.js` | `setupForm()`：建立表單、同步下拉選項、安裝送出觸發器。`handleFormSubmit()`：產生申請編號、判斷是否需審批、寫入「申請」（FR-B1、FR-B2） |
+
+### 表單（全部日文）
+
+| 題目 | 類型 | 選項／驗證 |
+|---|---|---|
+| 店舗 | 下拉選單 | `config.js` 的 `STORES` |
+| 申請者 | 下拉選單 | 「スタッフ」工作表的名前（執行 `setupForm` 時同步） |
+| ブランド | 簡答 | 必填 |
+| 品目 | 下拉選單 | バッグ、財布、時計、ジュエリー、アパレル、その他 |
+| 商品状態 | 下拉選單 | S（新品・未使用）、A（美品）、B（使用感あり）、C（傷・汚れあり） |
+| 提示金額（NT$） | 簡答 | 正整數 |
+
+- 表單 ID 存在指令碼屬性 `FORM_ID`，不進 repo
+- 提示金額 **≥** 承認閾値 → 承認要否「要」、ステータス「承認待ち」；未達 → 「不要」「記録のみ」
+- 申請編號依台北時間的日期編號，產生時以 `LockService` 加鎖，避免同時送出時重號
 
 ---
 
@@ -94,3 +111,5 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 1. `clasp show-file-status` 確認要上傳的檔案 → `clasp push`
 2. 在 GAS 編輯器執行 `setupSheets`（第一次會要求試算表的存取權限）
 3. 打開試算表，在「承認者」「スタッフ」填入名稱與 Slack user ID，在「設定」填入通知 channel ID
+4. 在 GAS 編輯器執行 `setupForm`（第一次會要求表單與觸發器的權限）。執行記錄會顯示表單網址
+5. 「スタッフ」有變動時，再執行一次 `setupForm` 同步下拉選項

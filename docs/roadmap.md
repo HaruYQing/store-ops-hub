@@ -35,7 +35,7 @@
 
 | 編號 | MVP 的做法 | 與 FRD 的差異 |
 |---|---|---|
-| FR-B1 | 用 Google Form 申請 | FRD 要求在 Slack 上開表單；不含照片 |
+| FR-B1 | 用 Google Form 申請；申請編號以 Slack 訊息告知申請者 | FRD 要求在 Slack 上開表單；不含照片。Google Form 的確認畫面無法顯示動態的申請編號 |
 | FR-B2 | 「議價」按鈕只記錄為「需議價」 | 不輸入新金額 |
 | FR-B3 | 審批紀錄寫入 Sheet | 不記錄議價的金額變更；紀錄可被編輯（NFR-01 未達成） |
 | NFR-03 | GAS 同步處理，3 秒內含處理時間 | 依 spike 結果確認 |
@@ -48,8 +48,8 @@
 |---|---|---|---|---|
 | 0 | 規劃文件 review → `git init` → 首次 commit ✅ | — | — | 11/27 |
 | 1 | Spike 實測與判定，結果寫入 ADR-000 ✅ | NFR-03、FR-B2 | Haru 手動建立 Slack App 與 GAS 專案 | 11/27 |
-| 2 | Sheet 結構（申請、審批紀錄）與設定值（門檻 FRD Q1） | FR-B1、FR-B3 | GAS 程式碼的目錄與版控方式決定後 | 11/28 |
-| 3 | Google Form → GAS：產生申請編號、寫入 Sheet | FR-B1 | 2 | 11/29 |
+| 2 | Sheet 結構（申請、審批紀錄）與設定值（門檻 FRD Q1）✅ | FR-B1、FR-B3 | GAS 程式碼的目錄與版控方式決定後 | 11/28 |
+| 3 | Google Form → GAS：產生申請編號、寫入 Sheet ✅ | FR-B1 | 2 | 11/29 |
 | 4 | 達門檻 → 發送三按鈕訊息給區經理；未達門檻只記錄 | FR-B2 | 1（spike 判定）、3 | 11/29 |
 | 5 | 按鈕 → `doPost`：驗證 token 與 payload（ADR-000）、寫入審批紀錄、更新原訊息、通知申請人 | FR-B3、NFR-03 | 1（spike 判定）、4、「通知申請人」方式決定後 | 11/30 |
 | 6 | Demo 準備：樣本資料、Demo 腳本（含開始前預熱 GAS）、錄影備案、README | — | 5 | 12/1 |

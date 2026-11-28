@@ -71,6 +71,32 @@ const DEFAULT_SETTINGS = [
 
 const STORES = ['台北本店', '新竹店', '台中店'];
 
+/** Google Form (FR-B1). Question titles are also the keys of e.namedValues. */
+const FORM = {
+  TITLE: '高額買取 承認申請',
+  DESCRIPTION: '提示金額が承認閾値以上の場合、エリアマネージャーに承認を依頼します。',
+  CONFIRMATION: '申請を受け付けました。申請番号は Slack でお知らせします。',
+  QUESTIONS: {
+    STORE: '店舗',
+    APPLICANT: '申請者',
+    BRAND: 'ブランド',
+    ITEM: '品目',
+    CONDITION: '商品状態',
+    AMOUNT: '提示金額（NT$）',
+  },
+};
+
+const ITEM_CATEGORIES = ['バッグ', '財布', '時計', 'ジュエリー', 'アパレル', 'その他'];
+
+const CONDITIONS = ['S（新品・未使用）', 'A（美品）', 'B（使用感あり）', 'C（傷・汚れあり）'];
+
+const REQUEST_ID_PREFIX = 'B';
+
+/** Script Property keys. Values (IDs, tokens) never go into the repo. */
+const PROPS = {
+  FORM_ID: 'FORM_ID',
+};
+
 function columnMap_(headers, names) {
   const map = {};
   Object.keys(names).forEach(function (key) {
