@@ -31,10 +31,15 @@
 - 新增 `sheet.js`、`form.js`（`setupForm`、`handleFormSubmit`），以 mock 測過：申請編號依台北日期遞增、30000 剛好達門檻、金額非數字時拒絕。Haru review 通過，Claude 已 `clasp push`
 - Haru 執行 `setupForm` 並以表單送出未達／達門檻各一筆，「申請」工作表的申請編號、承認要否、ステータス皆正確 → roadmap 步驟 3 完成
 
+- 決定：MVP 另建專用 Slack App `store-ops-approval`（spike 的 App 保留）；每筆申請都在通知頻道 @申請者並附申請編號，達門檻者另發三按鈕承認依頼
+- 新增 `slack.js`，`handleFormSubmit` 接上 Slack 通知，`ts` 以文字存入「申請」。mock 測試通過。Haru review 通過，Claude 已 `clasp push`
+
+- Haru 建立 Slack App `store-ops-approval`、設定 `SLACK_BOT_TOKEN`、`testSlack` 成功；表單實測後 Slack 出現三則訊息（受付×2、承認依頼×1）→ roadmap 步驟 4 完成
+
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. 決定 MVP 的 Slack App（待決 #4）與申請編號的告知方式（待決 #2）
-2. 達門檻 → Slack 三按鈕訊息；同時以 Slack 告知申請者申請編號（FR-B1、FR-B2；roadmap 步驟 4）
+1. 決定按下按鈕後的訊息更新與通知方式（roadmap 步驟 5 設計）
+2. 按鈕 → `doPost`：驗證 token 與 payload、寫入承認記録、更新原訊息（FR-B3；roadmap 步驟 5）
 3. 實測綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表（待決 #3）：Haru 安裝 clasp、`clasp login`、開啟 Apps Script API，再建立 `gas/approval/`
 3. Sheet 結構與設定值（FR-B1、FR-B3；roadmap 步驟 2）
 
@@ -43,9 +48,9 @@
 | # | 事項 | 現況 / 建議 |
 |---|---|---|
 | 1 | `token` 欄位是否仍有送出 | ADR-000 選項 A 的前提，尚未確認。roadmap 步驟 5 實作時確認；若已不送，停下來回報 Haru，不自動改用 B |
-| 2 | FR-B1「申請編號顯示給申請者」的做法 | Google Form 的確認畫面無法顯示動態編號。建議在步驟 4 以 Slack 訊息 @提及申請者並附上編號（未達門檻的申請也通知）。已先寫進 roadmap 的簡化表，待 Haru 確認 |
+| 2 | （已解決：申請編號以 Slack @提及告知申請者） | — |
 | 3 | 綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表 | 未實測。roadmap 步驟 2 寫第一支程式時一併確認；不行的話改用 `openById`（ID 存指令碼屬性） |
-| 4 | MVP 的 Slack App | 沿用 spike 的 `spike-approval`，或另外建立 MVP 用的 App。建立 spike App 時一併考慮 |
+| 4 | （已解決：另建 `store-ops-approval`） | — |
 | 5 | roadmap 暫定日期 | 請 Haru 確認是否可行 |
 | 6 | 日文用詞檢查 | ADR-000 全文，以及 FRD v0.2 新增的段落（§7 階段說明、§9、改訂履歴），待 Haru 檢查 |
 | 7 | `docs/design.md` 的語言 | 傾向與 ADR 相同（中日對照），Phase 2 撰寫前確認 |
@@ -63,6 +68,7 @@
 | MVP：clasp | 在 Git Bash 執行；`gas/approval/.clasp.json` 只在本機（範本見 `.clasp.json.example`） |
 | MVP：Google Form | 未建立 |
 | MVP：GAS 專案 / Web App 部署 ID | 專案已建立（綁定上述試算表）；Web App 尚未部署 |
-| MVP：Slack App | 未定（見待決 #4） |
+| MVP：Slack App | `store-ops-approval`，已建立並加入通知 channel。Bot scope `chat:write`；步驟 5 再設定 Interactivity |
+| MVP：指令碼屬性 | `SLACK_BOT_TOKEN`（已設定）、`FORM_ID`（`setupForm` 自動寫入） |
 | MVP：憑證位置 | GAS 指令碼屬性（名稱待定）。需要 Bot token，以及 verification token（Slack App 設定頁 Basic Information → App Credentials） |
 | Git | 本機 repo，分支 `main`，尚未設定 remote（GitHub） |

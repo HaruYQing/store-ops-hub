@@ -24,6 +24,36 @@ function getThreshold_() {
   return value;
 }
 
+function getChannel_() {
+  const channel = String(getSettings_()[SETTING_KEYS.CHANNEL] || '').trim();
+  if (!channel) throw new Error('設定シートの「' + SETTING_KEYS.CHANNEL + '」が設定されていません');
+  return channel;
+}
+
+/** Slack user IDs in the 承認者 sheet (ADR-000 check #2, mentions in FR-B2). */
+function getApproverIds_() {
+  return getSheet_(SHEETS.APPROVERS).getDataRange().getValues().slice(1)
+    .map(function (row) { return String(row[1]).trim(); })
+    .filter(function (id) { return id !== ''; });
+}
+
+/** Slack user ID of a staff member by name, or '' if not registered. */
+function findStaffSlackId_(name) {
+  const row = getSheet_(SHEETS.STAFF).getDataRange().getValues().slice(1)
+    .find(function (r) { return String(r[0]).trim() === name; });
+  return row ? String(row[2]).trim() : '';
+}
+
+/**
+ * ts looks like "1764312345.678909" (16 digits). Stored as plain text:
+ * as a number, Sheets keeps only 15 significant digits and the ts breaks.
+ */
+function setRequestSlackTs_(rowNumber, ts) {
+  getSheet_(SHEETS.REQUESTS).getRange(rowNumber, COLUMNS.REQUESTS.SLACK_TS)
+    .setNumberFormat('@')
+    .setValue(String(ts));
+}
+
 /** Names in the スタッフ sheet, used as the form's 申請者 choices. */
 function getStaffNames_() {
   return getSheet_(SHEETS.STAFF).getDataRange().getValues().slice(1)

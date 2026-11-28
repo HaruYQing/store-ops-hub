@@ -95,6 +95,14 @@ const REQUEST_ID_PREFIX = 'B';
 /** Script Property keys. Values (IDs, tokens) never go into the repo. */
 const PROPS = {
   FORM_ID: 'FORM_ID',
+  SLACK_BOT_TOKEN: 'SLACK_BOT_TOKEN',
+};
+
+/** Slack button action_id values; doPost (roadmap step 5) dispatches on these. */
+const ACTIONS = {
+  APPROVE: 'approve',
+  REJECT: 'reject',
+  NEGOTIATE: 'negotiate',
 };
 
 function columnMap_(headers, names) {

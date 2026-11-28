@@ -87,7 +87,18 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 | `config.js` | 工作表名稱、欄位位置、狀態值、表單題目與選項等常數 |
 | `setup.js` | `setupSheets()`：建立工作表與標題，可重複執行 |
 | `sheet.js` | 讀取「設定」「スタッフ」等工作表的共用函式 |
-| `form.js` | `setupForm()`：建立表單、同步下拉選項、安裝送出觸發器。`handleFormSubmit()`：產生申請編號、判斷是否需審批、寫入「申請」（FR-B1、FR-B2） |
+| `form.js` | `setupForm()`：建立表單、同步下拉選項、安裝送出觸發器。`handleFormSubmit()`：產生申請編號、判斷是否需審批、寫入「申請」，再發 Slack 通知（FR-B1、FR-B2） |
+| `slack.js` | Slack Web API 呼叫、訊息內容（日文）。`testSlack()`：測試 token 與 channel |
+
+### Slack 訊息（全部日文，發到「設定」的通知チャンネル）
+
+| 時機 | 內容 | 對應 |
+|---|---|---|
+| 每筆申請 | @申請者 ＋ 申請番号 ＋ 判定（記録のみ／承認待ち）。「スタッフ」沒填 Slack ID 時改顯示名稱 | FR-B1（申請編號告知申請者） |
+| 達門檻的申請 | @承認者（「承認者」工作表全部）＋ 申請內容 ＋ 承認／却下／交渉 三個按鈕。按鈕的 `value` 是申請番号 | FR-B2 |
+
+- 承認依頼訊息的 `ts` 以**文字**存入「申請」的 Slackメッセージ欄，步驟 5 用來更新原訊息（存成數字會因精度只有 15 位而損壞）
+- Slack 呼叫在寫入「申請」之後才執行；Slack 失敗時申請資料不會遺失，觸發器的執行會標示失敗
 
 ### 表單（全部日文）
 
@@ -113,3 +124,5 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 3. 打開試算表，在「承認者」「スタッフ」填入名稱與 Slack user ID，在「設定」填入通知 channel ID
 4. 在 GAS 編輯器執行 `setupForm`（第一次會要求表單與觸發器的權限）。執行記錄會顯示表單網址
 5. 「スタッフ」有變動時，再執行一次 `setupForm` 同步下拉選項
+6. 建立 MVP 專用的 Slack App（`store-ops-approval`）：Bot scope `chat:write` → Install → 邀請進通知 channel。Bot token 存入指令碼屬性 `SLACK_BOT_TOKEN`
+7. 在 GAS 編輯器執行 `testSlack`（第一次會要求「連線到外部服務」的權限），channel 出現測試訊息即成功

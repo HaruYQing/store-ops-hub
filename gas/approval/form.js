@@ -74,7 +74,8 @@ function installSubmitTrigger_(ss) {
 /**
  * Installable trigger (spreadsheet "on form submit").
  * Writes one row to 申請 with a new request ID (FR-B1) and decides
- * whether approval is needed (FR-B2). Slack notification: roadmap step 4.
+ * whether approval is needed (FR-B2), then posts to Slack: the request ID
+ * to the applicant (FR-B1) and, if needed, the approval buttons (FR-B2).
  */
 function handleFormSubmit(e) {
   const q = FORM.QUESTIONS;
@@ -92,25 +93,45 @@ function handleFormSubmit(e) {
 
   const sheet = getSheet_(SHEETS.REQUESTS);
   const c = COLUMNS.REQUESTS;
+  const request = {
+    store: answer(q.STORE),
+    applicant: answer(q.APPLICANT),
+    brand: answer(q.BRAND),
+    item: answer(q.ITEM),
+    condition: answer(q.CONDITION),
+    amount: amount,
+    needsApproval: needsApproval,
+    status: needsApproval ? STATUS.PENDING : STATUS.RECORDED_ONLY,
+  };
+
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const id = nextRequestId_(sheet, submittedAt);
+    request.id = nextRequestId_(sheet, submittedAt);
     const row = new Array(HEADERS.REQUESTS.length).fill('');
-    row[c.ID - 1] = id;
+    row[c.ID - 1] = request.id;
     row[c.SUBMITTED_AT - 1] = submittedAt;
-    row[c.STORE - 1] = answer(q.STORE);
-    row[c.APPLICANT - 1] = answer(q.APPLICANT);
-    row[c.BRAND - 1] = answer(q.BRAND);
-    row[c.ITEM - 1] = answer(q.ITEM);
-    row[c.CONDITION - 1] = answer(q.CONDITION);
-    row[c.AMOUNT - 1] = amount;
+    row[c.STORE - 1] = request.store;
+    row[c.APPLICANT - 1] = request.applicant;
+    row[c.BRAND - 1] = request.brand;
+    row[c.ITEM - 1] = request.item;
+    row[c.CONDITION - 1] = request.condition;
+    row[c.AMOUNT - 1] = request.amount;
     row[c.NEEDS_APPROVAL - 1] = needsApproval ? NEEDS_APPROVAL.YES : NEEDS_APPROVAL.NO;
-    row[c.STATUS - 1] = needsApproval ? STATUS.PENDING : STATUS.RECORDED_ONLY;
+    row[c.STATUS - 1] = request.status;
     sheet.appendRow(row);
-    console.log('Request recorded: ' + id + ' (' + row[c.STATUS - 1] + ')');
+    request.row = sheet.getLastRow();
+    console.log('Request recorded: ' + request.id + ' (' + request.status + ')');
   } finally {
     lock.releaseLock();
+  }
+
+  // Slack calls happen after the lock is released; the row is already saved,
+  // so a Slack failure fails this execution without losing the request.
+  notifyApplicant_(request);
+  if (needsApproval) {
+    const ts = requestApproval_(request);
+    setRequestSlackTs_(request.row, ts);
   }
 }
 
