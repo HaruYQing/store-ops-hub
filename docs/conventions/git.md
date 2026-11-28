@@ -57,7 +57,20 @@ recorded only, without an approval message.
 
 ---
 
-## 4. 禁止事項
+## 4. GAS（clasp）
+
+- GAS 程式碼的正本是 repo，以 clasp 同步到 GAS（決策見 ADR-000）
+- 一個 GAS 專案對應一個目錄：MVP 為 `gas/approval/`。clasp 指令在該目錄下執行（`.clasp.json` 在同一層）
+- clasp 與 npm 指令在 **Git Bash** 執行：Haru 的 PowerShell 執行原則會擋下 `npm.ps1`、`clasp.ps1`，不為此放寬安全設定
+- `.clasp.json` 含 scriptId，不進 repo（已在 `.gitignore`）；commit `.clasp.json.example` 當範本
+- **`clasp push` 與部署一律由 Haru 手動執行。** Claude 只修改 repo 裡的檔案，並告知 Haru 何時需要 push、何時需要部署
+  - clasp 使用 Haru 的 Google 帳號授權，Claude 不執行任何會改動 GAS 專案的 clasp 指令
+- `clasp push` 會用本機檔案**整個取代**線上專案的程式碼，執行前要先 commit 或至少確認 diff
+- push 只更新 GAS 的 HEAD；Slack 呼叫的 `/exec` 要部署新版本後才會改變
+
+---
+
+## 5. 禁止事項
 
 - 不 `push --force`、不改寫已 push 的歷史
 - 不跳過 hooks（`--no-verify`）
@@ -65,6 +78,6 @@ recorded only, without an approval message.
 
 ---
 
-## 5. 換行
+## 6. 換行
 
 - 由 `.gitattributes` 統一為 LF，不要另外修改 `core.autocrlf` 的行為
