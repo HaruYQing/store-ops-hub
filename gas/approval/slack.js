@@ -42,24 +42,29 @@ function notifyApplicant_(request) {
   postMessage_(text, [{ type: 'section', text: { type: 'mrkdwn', text: text } }]);
 }
 
+/** The request details block, shared by the approval request and its result. */
+function requestFieldsBlock_(request) {
+  const field = function (label, value) { return { type: 'mrkdwn', text: '*' + label + '*\n' + value }; };
+  return {
+    type: 'section',
+    fields: [
+      field('申請番号', request.id),
+      field('店舗', request.store),
+      field('申請者', request.applicant),
+      field('ブランド', request.brand),
+      field('品目', request.item),
+      field('商品状態', request.condition),
+      field('提示金額', formatAmount_(request.amount)),
+    ],
+  };
+}
+
 /** FR-B2: approval request with three buttons. Returns the message ts. */
 function requestApproval_(request) {
   const approvers = getApproverIds_().map(function (id) { return '<@' + id + '>'; }).join(' ');
-  const field = function (label, value) { return { type: 'mrkdwn', text: '*' + label + '*\n' + value }; };
   const blocks = [
     { type: 'section', text: { type: 'mrkdwn', text: ':bell: *高額買取の承認依頼*\n' + approvers + ' 承認をお願いします。' } },
-    {
-      type: 'section',
-      fields: [
-        field('申請番号', request.id),
-        field('店舗', request.store),
-        field('申請者', request.applicant),
-        field('ブランド', request.brand),
-        field('品目', request.item),
-        field('商品状態', request.condition),
-        field('提示金額', formatAmount_(request.amount)),
-      ],
-    },
+    requestFieldsBlock_(request),
     {
       type: 'actions',
       elements: [
@@ -76,6 +81,46 @@ function button_(actionId, label, requestId, style) {
   const button = { type: 'button', action_id: actionId, value: requestId, text: { type: 'plain_text', text: label } };
   if (style) button.style = style;
   return button;
+}
+
+/** POST to the response_url Slack sent with the click (no bot token needed). */
+function respond_(payload, body) {
+  if (!payload || !payload.response_url) return;
+  UrlFetchApp.fetch(payload.response_url, {
+    method: 'post',
+    contentType: 'application/json; charset=utf-8',
+    payload: JSON.stringify(body),
+    muteHttpExceptions: true,
+  });
+}
+
+/** Shown only to the clicker; the original message stays as it is. */
+function replyEphemeral_(payload, text) {
+  respond_(payload, { response_type: 'ephemeral', replace_original: false, text: text });
+}
+
+/** FR-B3: replace the approval request (buttons disappear) with the decision. */
+function replaceWithResult_(payload, request, decision, approver, decidedAt) {
+  const when = Utilities.formatDate(decidedAt, Session.getScriptTimeZone(), 'yyyy/MM/dd HH:mm');
+  const headline = decision.emoji + ' *' + decision.status + '*　' + request.id;
+  respond_(payload, {
+    replace_original: true,
+    text: headline,
+    blocks: [
+      { type: 'section', text: { type: 'mrkdwn', text: headline } },
+      requestFieldsBlock_(request),
+      { type: 'context', elements: [{ type: 'mrkdwn', text: '判断者：<@' + approver.slackId + '>　判断日時：' + when }] },
+    ],
+  });
+}
+
+/** FR-B3: tell the applicant the decision. */
+function notifyResult_(request, decision, approver) {
+  const who = mention_(findStaffSlackId_(request.applicant), request.applicant + ' さん');
+  const next = decision.status === STATUS.NEGOTIATE ? '\nエリアマネージャーと金額を調整してください。' : '';
+  const text = who + ' 申請番号 *' + request.id + '* の判定：' + decision.emoji + ' *' + decision.status + '*'
+    + '（判断者：' + approver.name + '）' + next;
+  postMessage_(text, [{ type: 'section', text: { type: 'mrkdwn', text: text } }]);
 }
 
 /** Run from the editor: checks the token and channel, and grants the external-request permission. */

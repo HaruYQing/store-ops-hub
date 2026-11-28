@@ -30,11 +30,57 @@ function getChannel_() {
   return channel;
 }
 
+/** 承認者 sheet as [{ name, slackId }]. */
+function getApprovers_() {
+  return getSheet_(SHEETS.APPROVERS).getDataRange().getValues().slice(1)
+    .map(function (row) { return { name: String(row[0]).trim(), slackId: String(row[1]).trim() }; })
+    .filter(function (a) { return a.slackId !== ''; });
+}
+
 /** Slack user IDs in the 承認者 sheet (ADR-000 check #2, mentions in FR-B2). */
 function getApproverIds_() {
-  return getSheet_(SHEETS.APPROVERS).getDataRange().getValues().slice(1)
-    .map(function (row) { return String(row[1]).trim(); })
-    .filter(function (id) { return id !== ''; });
+  return getApprovers_().map(function (a) { return a.slackId; });
+}
+
+/** { row, request } for a request ID, or null. request has the same shape as in handleFormSubmit. */
+function findRequest_(id) {
+  const values = getSheet_(SHEETS.REQUESTS).getDataRange().getValues();
+  const c = COLUMNS.REQUESTS;
+  for (let i = 1; i < values.length; i++) {
+    const r = values[i];
+    if (String(r[c.ID - 1]) !== id) continue;
+    return {
+      row: i + 1,
+      request: {
+        id: id,
+        store: r[c.STORE - 1],
+        applicant: r[c.APPLICANT - 1],
+        brand: r[c.BRAND - 1],
+        item: r[c.ITEM - 1],
+        condition: r[c.CONDITION - 1],
+        amount: r[c.AMOUNT - 1],
+        needsApproval: r[c.NEEDS_APPROVAL - 1] === NEEDS_APPROVAL.YES,
+        status: r[c.STATUS - 1],
+      },
+    };
+  }
+  return null;
+}
+
+function setRequestStatus_(rowNumber, status) {
+  getSheet_(SHEETS.REQUESTS).getRange(rowNumber, COLUMNS.REQUESTS.STATUS).setValue(status);
+}
+
+/** FR-B3: one row per decision, append only. */
+function appendApproval_(id, decision, deciderName, deciderSlackId, decidedAt) {
+  const c = COLUMNS.APPROVALS;
+  const row = new Array(HEADERS.APPROVALS.length).fill('');
+  row[c.ID - 1] = id;
+  row[c.DECISION - 1] = decision;
+  row[c.DECIDED_BY - 1] = deciderName;
+  row[c.DECIDED_BY_SLACK_ID - 1] = deciderSlackId;
+  row[c.DECIDED_AT - 1] = decidedAt;
+  getSheet_(SHEETS.APPROVALS).appendRow(row);
 }
 
 /** Slack user ID of a staff member by name, or '' if not registered. */

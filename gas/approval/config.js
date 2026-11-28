@@ -96,13 +96,31 @@ const REQUEST_ID_PREFIX = 'B';
 const PROPS = {
   FORM_ID: 'FORM_ID',
   SLACK_BOT_TOKEN: 'SLACK_BOT_TOKEN',
+  SLACK_VERIFICATION_TOKEN: 'SLACK_VERIFICATION_TOKEN',
+  LAST_DOPOST: 'LAST_DOPOST',
 };
 
-/** Slack button action_id values; doPost (roadmap step 5) dispatches on these. */
+/** Slack button action_id values; doPost dispatches on these. */
 const ACTIONS = {
   APPROVE: 'approve',
   REJECT: 'reject',
   NEGOTIATE: 'negotiate',
+};
+
+/** Button -> decision written to 承認記録 / 申請 (FR-B3). */
+const DECISIONS = {
+  approve: { status: STATUS.APPROVED, emoji: ':white_check_mark:' },
+  reject: { status: STATUS.REJECTED, emoji: ':x:' },
+  negotiate: { status: STATUS.NEGOTIATE, emoji: ':speech_balloon:' },
+};
+
+/** Ephemeral replies shown only to the person who clicked. */
+const REPLIES = {
+  NOT_VERIFIED: 'リクエストを検証できませんでした。管理者に連絡してください。',
+  NOT_APPROVER: '承認権限がありません。',
+  ALREADY_DONE: 'この申請は処理済みです。',
+  NOT_FOUND: '申請が見つかりません。',
+  ERROR: 'エラーが発生しました。もう一度お試しください。',
 };
 
 function columnMap_(headers, names) {

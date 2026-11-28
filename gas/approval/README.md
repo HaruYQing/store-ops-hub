@@ -1,7 +1,7 @@
 # gas/approval：高額收購審批（MVP）
 
 > 模組 B 的 GAS 專案，綁定一份試算表。技術方針見 `docs/adr/000-mvp-gas-only.md`，範圍與順序見 `docs/roadmap.md`。
-> clasp 的操作規則見 `docs/conventions/git.md` §4（push 與部署一律由 Haru 手動執行）。
+> clasp 的操作規則見 `docs/conventions/git.md` §4（`clasp push` 由 Claude 在 Haru review 後執行，部署由 Haru 執行）。
 
 ---
 
@@ -88,7 +88,23 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 | `setup.js` | `setupSheets()`：建立工作表與標題，可重複執行 |
 | `sheet.js` | 讀取「設定」「スタッフ」等工作表的共用函式 |
 | `form.js` | `setupForm()`：建立表單、同步下拉選項、安裝送出觸發器。`handleFormSubmit()`：產生申請編號、判斷是否需審批、寫入「申請」，再發 Slack 通知（FR-B1、FR-B2） |
-| `slack.js` | Slack Web API 呼叫、訊息內容（日文）。`testSlack()`：測試 token 與 channel |
+| `slack.js` | Slack Web API 呼叫、`response_url` 回覆、訊息內容（日文）。`testSlack()`：測試 token 與 channel |
+| `approval.js` | `doPost()`：接收按鈕點擊，驗證後寫入承認記録、更新原訊息、通知申請者（FR-B3）。`showLastDoPost()`：查看最後一次點擊的處理結果 |
+
+### 按鈕點擊的處理（`doPost`，ADR-000 選項 A）
+
+```
+click --> doPost
+  1. payload.token == SLACK_VERIFICATION_TOKEN   else ephemeral "検証できませんでした"
+  2. clicker in 承認者 sheet                      else ephemeral "承認権限がありません"
+  3. 申請 status is 承認待ち (under script lock)   else ephemeral "処理済みです"
+  4. 申請 status <- 承認/却下/要交渉, append 承認記録
+  5. response_url: replace original (buttons gone, shows decision, decider, time)
+  6. chat.postMessage: @applicant with the decision
+```
+
+- `token` 欄位不存在時一律拒絕（fail closed）。`showLastDoPost` 的 `hasToken` 會顯示 Slack 是否有送這個欄位
+- `doPost` 的 log 在「執行項目」看不到（spike 發現），最後一次結果存在指令碼屬性 `LAST_DOPOST`
 
 ### Slack 訊息（全部日文，發到「設定」的通知チャンネル）
 
@@ -126,3 +142,8 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 5. 「スタッフ」有變動時，再執行一次 `setupForm` 同步下拉選項
 6. 建立 MVP 專用的 Slack App（`store-ops-approval`）：Bot scope `chat:write` → Install → 邀請進通知 channel。Bot token 存入指令碼屬性 `SLACK_BOT_TOKEN`
 7. 在 GAS 編輯器執行 `testSlack`（第一次會要求「連線到外部服務」的權限），channel 出現測試訊息即成功
+8. Slack App 設定頁 → Basic Information → App Credentials → Verification Token，存入指令碼屬性 `SLACK_VERIFICATION_TOKEN`
+9. 部署 Web App（Haru）：部署 → 新增部署作業 → 網頁應用程式，執行身分「我」、存取權「所有人」。`appsscript.json` 的 `webapp` 已是相同設定
+   - 之後改程式：部署 → 管理部署作業 → 編輯 → 新版本（網址不變）
+10. Slack App → Socket Mode 關閉 → Interactivity & Shortcuts 開啟，Request URL 填 `/exec` 網址
+11. 送出達門檻的申請 → 按按鈕 → 在編輯器執行 `showLastDoPost` 確認結果

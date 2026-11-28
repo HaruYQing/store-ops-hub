@@ -6,7 +6,7 @@
 
 ## 目前階段（MVP / Phase 2）
 
-**MVP**：規劃文件已定案並納入版控；spike 實測完成，ADR-000 已核准（簽章驗證採選項 A）。尚未寫產品程式碼。MVP 期限 2026-12-01，面試 Demo 2026-12-02 16:00。範圍與順序見 `docs/roadmap.md`。
+**MVP**：roadmap 步驟 0〜5 完成，表單 → Sheet → Slack 承認按鈕 → 結果通知已實測通過。剩步驟 6（Demo 準備）。MVP 期限 2026-12-01，面試 Demo 2026-12-02 16:00。範圍與順序見 `docs/roadmap.md`。
 
 ## 上次完成（引用 FRD 編號）
 
@@ -36,20 +36,23 @@
 
 - Haru 建立 Slack App `store-ops-approval`、設定 `SLACK_BOT_TOKEN`、`testSlack` 成功；表單實測後 Slack 出現三則訊息（受付×2、承認依頼×1）→ roadmap 步驟 4 完成
 
+- 步驟 5 設計決定：`response_url` 替換原訊息＋另發 @申請者 的結果通知（做法 a）
+- 新增 `approval.js`（`doPost`、`showLastDoPost`），`sheet.js`／`slack.js` 補上找申請、寫承認記録、結果訊息；`appsscript.json` 加 `webapp` 設定。mock 測過 6 種情境（核准、重複點擊、非審批人、token 錯誤、無 token 欄位、交渉）。Haru review 通過，Claude 已 `clasp push --force`（manifest 有變更時，非互動模式的 `clasp push` 會顯示「Skipping push.」而略過）
+  - 第一次 push 後，push 前就開著的編輯器分頁存檔，把程式碼蓋回舊版。關掉分頁後重新 push，經 Haru 同意以 `clasp clone-script` 下載到暫存資料夾比對，確認線上與 repo 一致。預防規則已寫進 `docs/conventions/git.md` §4
+- Haru 設定 `SLACK_VERIFICATION_TOKEN`、部署 Web App、填 Request URL，實測按下「交渉」：`showLastDoPost` 顯示 `hasToken: true`、`outcome: ok … 要交渉` → roadmap 步驟 5 完成。待決 #1（`token` 仍有送出，已補記於 ADR-000）與 #3（`doPost` 內 `getActiveSpreadsheet()` 可用）同時解決
+
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. 決定按下按鈕後的訊息更新與通知方式（roadmap 步驟 5 設計）
-2. 按鈕 → `doPost`：驗證 token 與 payload、寫入承認記録、更新原訊息（FR-B3；roadmap 步驟 5）
-3. 實測綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表（待決 #3）：Haru 安裝 clasp、`clasp login`、開啟 Apps Script API，再建立 `gas/approval/`
-3. Sheet 結構與設定值（FR-B1、FR-B3；roadmap 步驟 2）
+1. roadmap 步驟 6：Demo 準備（樣本資料、Demo 腳本含預熱 GAS、錄影備案、README）
+2. Haru 檢查日文用詞（待決 #6）
 
 ## 卡關與待決事項（需要我決定的事放這裡）
 
 | # | 事項 | 現況 / 建議 |
 |---|---|---|
-| 1 | `token` 欄位是否仍有送出 | ADR-000 選項 A 的前提，尚未確認。roadmap 步驟 5 實作時確認；若已不送，停下來回報 Haru，不自動改用 B |
+| 1 | （已解決：2026-11-28 實測 `token` 欄位仍有送出） | — |
 | 2 | （已解決：申請編號以 Slack @提及告知申請者） | — |
-| 3 | 綁定專案的 `doPost` 能否以 `getActiveSpreadsheet()` 取得試算表 | 未實測。roadmap 步驟 2 寫第一支程式時一併確認；不行的話改用 `openById`（ID 存指令碼屬性） |
+| 3 | （已解決：2026-11-28 實測綁定專案的 `doPost` 可用 `getActiveSpreadsheet()`） | — |
 | 4 | （已解決：另建 `store-ops-approval`） | — |
 | 5 | roadmap 暫定日期 | 請 Haru 確認是否可行 |
 | 6 | 日文用詞檢查 | ADR-000 全文，以及 FRD v0.2 新增的段落（§7 階段說明、§9、改訂履歴），待 Haru 檢查 |
@@ -66,9 +69,9 @@
 | Spike：憑證位置 | GAS 指令碼屬性：`SLACK_BOT_TOKEN`（已設定）、`SPIKE_CHANNEL`（另有 `UPDATE_MODE`、`RETURN_MODE` 兩個測試開關） |
 | MVP：試算表 | 已建立（由 `clasp create-script` 產生），ID 由 Haru 自行保管 |
 | MVP：clasp | 在 Git Bash 執行；`gas/approval/.clasp.json` 只在本機（範本見 `.clasp.json.example`） |
-| MVP：Google Form | 未建立 |
-| MVP：GAS 專案 / Web App 部署 ID | 專案已建立（綁定上述試算表）；Web App 尚未部署 |
-| MVP：Slack App | `store-ops-approval`，已建立並加入通知 channel。Bot scope `chat:write`；步驟 5 再設定 Interactivity |
-| MVP：指令碼屬性 | `SLACK_BOT_TOKEN`（已設定）、`FORM_ID`（`setupForm` 自動寫入） |
-| MVP：憑證位置 | GAS 指令碼屬性（名稱待定）。需要 Bot token，以及 verification token（Slack App 設定頁 Basic Information → App Credentials） |
+| MVP：Google Form | 已建立（`setupForm`），ID 存指令碼屬性 `FORM_ID` |
+| MVP：GAS 專案 / Web App 部署 ID | 專案已建立（綁定上述試算表）；Web App 已部署（執行身分「我」、存取權「所有人」）。改程式後需由 Haru 部署新版本 |
+| MVP：Slack App | `store-ops-approval`，已建立並加入通知 channel。Bot scope `chat:write`；Socket Mode 關閉、Interactivity 已填 Request URL |
+| MVP：指令碼屬性 | `SLACK_BOT_TOKEN`、`SLACK_VERIFICATION_TOKEN`（已設定）、`FORM_ID`（`setupForm` 自動寫入）、`LAST_DOPOST`（`doPost` 自動寫入） |
+| MVP：憑證位置 | GAS 指令碼屬性（見上一列），不進 repo |
 | Git | 本機 repo，分支 `main`，尚未設定 remote（GitHub） |
