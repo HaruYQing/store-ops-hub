@@ -69,7 +69,10 @@ recorded only, without an approval message.
   - clasp 使用 Haru 的 Google 帳號授權。Claude 只執行 `show-file-status` 與 `push`，不執行部署（`create-deployment`、`update-deployment`）或其他會改動 GAS 專案設定的指令
   - 需要部署時，Claude 告知 Haru 並附上指令
 - `clasp push` 會用本機檔案**整個取代**線上專案的程式碼，執行前要先 commit 或至少確認 diff
+- **push 前，Haru 先關掉所有 GAS 編輯器分頁；push 後再重新打開。** push 前就開著的分頁若再存檔，會用舊程式碼蓋掉剛 push 的內容（2026-11-28 實際發生：`approval.js` 消失、程式碼退回前一版）
+- 不在 GAS 編輯器裡直接改程式碼，repo 是正本
 - push 只更新 GAS 的 HEAD；Slack 呼叫的 `/exec` 要部署新版本後才會改變
+- `appsscript.json` 有變更時，`clasp push` 會詢問是否覆蓋，非互動模式下會顯示「Skipping push.」並略過。確認 manifest 的變更已經過 review 後，改用 `clasp push --force`
 
 ---
 
