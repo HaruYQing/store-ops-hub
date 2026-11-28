@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 .clasprc.json
+# clasp project file contains the scriptId (IDs stay out of the repo)
+.clasp.json
 *.pem
 *-service-account*.json
 

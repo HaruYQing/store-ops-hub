@@ -47,6 +47,27 @@ FR-B1 は Slack 上のフォームを求めているが、MVP では Google フ�
 | リスク ／ 風險 | ほぼなし ／ 幾乎沒有 | `trigger_id` の3秒期限があり、GAS のコールドスタートで開けない恐れ ／ `trigger_id` 3 秒失效，GAS 冷啟動可能導致表單開不起來 |
 | FRD との整合 ／ 與 FRD 一致 | 不一致（Phase 2 で移行） ／ 不一致（Phase 2 遷移） | 一致 |
 
+### 補足：GAS のソース管理 ／ 補充：GAS 的原始碼管理（2026-11-28 追記）
+
+GAS のコードは clasp で管理し、リポジトリを正本とする。ディレクトリは `gas/approval/` とし、1つの GAS プロジェクトにつき1ディレクトリとする。
+
+> GAS 程式碼以 clasp 管理，以 repo 為正本。目錄為 `gas/approval/`，一個 GAS 專案對應一個目錄。
+
+| 項目 ／ 項目 | clasp（採用 ／ 採用） | 手動コピー ／ 手動複製 |
+|---|---|---|
+| リポジトリとの一致 ／ 與 repo 一致 | push 前に差分を確認できる ／ push 前可確認 diff | 不一致に気づきにくい ／ 不一致時難以察覺 |
+| 初期設定 ／ 初次設定 | 約30〜60分 ／ 約 30〜60 分鐘 | なし ／ 無 |
+| 変更のたびの作業 ／ 每次修改 | リポジトリで編集し `clasp push` ／ 在 repo 編輯後 `clasp push` | 毎回手動でコピー ／ 每次手動複製 |
+| デプロイ ／ 部署 | `clasp update-deployment <ID>` で URL を変えずに更新 ／ 以 `clasp update-deployment <ID>` 更新且網址不變 | 管理画面で操作 ／ 在管理畫面操作 |
+
+`.clasp.json` にはスクリプト ID が含まれるため、リポジトリには含めず、`.clasp.json.example` のみをコミットする。
+
+> `.clasp.json` 含有 scriptId，因此不進 repo，只 commit `.clasp.json.example`。
+
+GAS プロジェクトはスプレッドシートにバインドする（clasp 3.x の `clasp create-script --type sheets`）。MVP のスプレッドシートは1つだけであり、設定が最も少なく、デモでもデータとコードを同じ場所から見せられるためである。Phase 2 で複数のファイルから使う必要が生じた場合は、スタンドアロンへの切り出しを再検討する。
+
+> GAS 專案綁定試算表（clasp 3.x 的 `clasp create-script --type sheets`）。MVP 只有一份試算表，這樣設定最少，Demo 時也能在同一處展示資料與程式。Phase 2 若需要多份檔案共用，再評估拆成獨立專案。
+
 ## 結果 ／ 影響
 
 ### 良い点 ／ 優點
