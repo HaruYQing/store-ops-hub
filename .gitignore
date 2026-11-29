@@ -21,3 +21,6 @@ desktop.ini
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Private notes (interview Q&A etc.), never published
+docs/private/
