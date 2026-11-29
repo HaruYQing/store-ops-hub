@@ -153,6 +153,9 @@ click --> doPost
 1. `clasp show-file-status` 確認要上傳的檔案 → `clasp push`
 2. 在 GAS 編輯器執行 `setupSheets`（第一次會要求試算表的存取權限）
 3. 打開試算表，在「承認者」「スタッフ」填入名稱與 Slack user ID，在「設定」填入通知 channel ID
+   - **成員識別碼一律在通知 channel 裡取得**：點對方名稱 → 個人檔案 →「⋮」→ 複製成員識別碼
+   - 2026-11-29 實測：在同一個 workspace 裡，從 workspace 的成員個人畫面取得的識別碼，與從通知 channel 點該成員取得的不同，只有後者能正確 @提及。官方文件只說 user ID 在 workspace 內唯一，沒有說明為什麼會出現兩個不同的識別碼，原因不明
+   - 識別碼錯誤時不會報錯，只會出現以下症狀：@提及顯示為「私人使用者資訊」（從其他 workspace 複製時）或純文字的 `@XXXXXX`；如果是審批人，按按鈕時會被判定為沒有權限
 4. 在 GAS 編輯器執行 `setupForm`（第一次會要求表單與觸發器的權限）。執行記錄會顯示表單網址
 5. 「スタッフ」有變動時，再執行一次 `setupForm` 同步下拉選項
 6. 建立 MVP 專用的 Slack App（`store-ops-approval`）：Bot scope `chat:write` → Install → 邀請進通知 channel。Bot token 存入指令碼屬性 `SLACK_BOT_TOKEN`
