@@ -52,7 +52,7 @@
 
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. 6-6 公開準備：改寫 git 歷史清除 `docs/context.md`、掃描完整歷史有無 ID／憑證／公司名稱 → Haru 建立 GitHub repo → 經 Haru 同意後 push
+1. 6-6 公開準備：已用 `git filter-branch` 從全部 23 個 commit 清除 `docs/context.md`（commit hash 全部改變，舊物件已 gc），完整歷史掃描無 token／ID／網址／公司名稱。作者資訊（原為個人 Gmail）已依 Haru 指定，全部改寫為 `Haru` ＋ GitHub noreply 地址，本 repo 的 `user.name`／`user.email` 也已設定（只限本 repo）。下一步：Haru 在 GitHub 建立 repo（空的，不要勾 README／.gitignore）→ 設定 remote → 經 Haru 同意後 push
 2. Haru 製作簡報與錄影（照 `docs/demo.md`），並檢查日文用詞（`README.md`、`docs/demo.md`、待決 #6）
 3. GitHub Issues / Projects 維持 Phase 2；MVP 完成後再決定要不要補幾張 Done 的 Issue
 
