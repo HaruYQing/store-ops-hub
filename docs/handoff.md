@@ -2,7 +2,7 @@
 
 > 格式固定為以下五段，更新時機見 `CLAUDE.md`。專案背景見 `docs/context.md`，協作方式見 `docs/collaboration.md`。
 > 「上次完成」只保留最近一次 session 的成果，更新時覆寫；更早的歷史看 `git log`。
-> 最後更新：2026-11-28
+> 最後更新：2026-11-29
 
 ## 目前階段（MVP / Phase 2）
 
@@ -41,10 +41,14 @@
   - 第一次 push 後，push 前就開著的編輯器分頁存檔，把程式碼蓋回舊版。關掉分頁後重新 push，經 Haru 同意以 `clasp clone-script` 下載到暫存資料夾比對，確認線上與 repo 一致。預防規則已寫進 `docs/conventions/git.md` §4
 - Haru 設定 `SLACK_VERIFICATION_TOKEN`、部署 Web App、填 Request URL，實測按下「交渉」：`showLastDoPost` 顯示 `hasToken: true`、`outcome: ok … 要交渉` → roadmap 步驟 5 完成。待決 #1（`token` 仍有送出，已補記於 ADR-000）與 #3（`doPost` 內 `getActiveSpreadsheet()` 可用）同時解決
 
+2026-11-29 session：
+- 決定：GAS 程式碼的型別檢查列為 Phase 2（`docs/roadmap.md` Phase 2 第 7 項），MVP 維持純 JS。建議做法為 `// @ts-check` + JSDoc，不改 push 流程
+
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. roadmap 步驟 6：Demo 準備（樣本資料、Demo 腳本含預熱 GAS、錄影備案、README）
-2. Haru 檢查日文用詞（待決 #6）
+1. roadmap 步驟 6：Demo 準備。2026-11-28 決定：做 `resetDemoData()`；「非審批人被拒」不現場展示，時間允許時錄進錄影備案；Demo 腳本 `docs/demo.md` 先中日對照，確認後可能改為只有日文；要做簡報（Google Slides）
+2. 面試前把 repo 推上 GitHub（2026-11-28 決定）；push 前掃描完整 git 歷史有無 ID 與憑證。公開範圍（2026-11-29 決定，b1）：push 前才做——`docs/context.md` 移出 git 並改寫歷史清除（先備份整個 repo）；各文件刪去面試日期，必要時改寫為「距面試 n 天」之類的相對說法；代號 Haru 保留（GitHub 使用者名稱本來就看得到）。舊 commit 內的日期是否一併清除待 Haru 決定
+3. Haru 檢查日文用詞（待決 #6）。GitHub Issues / Projects 維持 Phase 2；MVP 完成後再決定要不要補幾張 Done 的 Issue
 
 ## 卡關與待決事項（需要我決定的事放這裡）
 
