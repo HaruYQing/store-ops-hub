@@ -4,7 +4,7 @@
 > 最後更新：2026-11-29
 
 ```
- 11/27 (Fri)       11/28-11/30            12/1 (Tue)     12/2 (Wed) 16:00
+ 11/27 (Fri)       11/28-11/30            12/1 (Tue)     D-day
  planning docs --> spike + MVP build --> MVP freeze --> interview demo --> Phase 2
 ```
 
@@ -74,7 +74,7 @@
 
 ### Phase 2 的文件與管理工作
 
-- 正式 ADR：001 日報、002 審批服務、003 預約、橫切關注點（素材見 `docs/context.md` §4）
+- 正式 ADR：001 日報、002 審批服務、003 預約、橫切關注點（素材見 `docs/private/context.md` §4，不公開）
 - `docs/design.md`（語言待定）
 - FRD 定版 v1.0，試做一次 Google Docs 同步
 - FR 轉 GitHub Issues，設定 Projects

@@ -13,8 +13,8 @@
 | `docs/design.md` | 未定（傾向與 ADR 相同） | 撰寫前先問 Haru |
 | `README.md` | 中日對照 | 專案入口 |
 | `docs/demo.md` | 中日對照（確認後可能改為只有日文） | 面試時照著講的 Demo 腳本 |
-| `docs/private/` | 不限 | 不進 git（`.gitignore`），放不公開的筆記，例如面試 Q&A |
-| `docs/roadmap.md`、`docs/handoff.md`、`docs/context.md`、`docs/collaboration.md`、`docs/conventions/git.md`、本文件 | 繁體中文 | 內部工作文件 |
+| `docs/private/` | 不限 | 不進 git（`.gitignore`），放不公開的內容：專案背景與 JD（`context.md`）、面試 Q&A（`qa.md`） |
+| `docs/roadmap.md`、`docs/handoff.md`、`docs/collaboration.md`、`docs/conventions/git.md`、本文件 | 繁體中文 | 內部工作文件 |
 | `gas/*/README.md` | 繁體中文（工作表名稱、欄位等畫面上的文字照實際的日文寫） | 內部實作說明 |
 | Commit message | 英文 | 見 `docs/conventions/git.md` |
 
@@ -75,10 +75,9 @@
     ├─ frd.md            <- requirements (source of truth)
     ├─ roadmap.md        <- MVP / Phase 2 scope and order
     ├─ handoff.md        <- session handoff (fixed format)
-    ├─ context.md        <- project background, JD
     ├─ collaboration.md  <- how to work with Haru
     ├─ demo.md           <- demo script
-    ├─ private/          <- not tracked by git (interview Q&A)
+    ├─ private/          <- not tracked by git (context.md: background and JD, qa.md)
     ├─ conventions/      <- doc.md, git.md
     ├─ design.md         <- Phase 2
     └─ adr/

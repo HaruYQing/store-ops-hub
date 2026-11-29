@@ -1,6 +1,6 @@
 # Store Ops Hub
 
-面試用作品集：模擬二手連鎖店的營運自動化（GWS + Slack API）。面試 Demo 在 **2026-12-02 16:00**，MVP 必須在 **2026-12-01** 前完成。背景見 `docs/context.md`。
+面試用作品集：模擬二手連鎖店的營運自動化（GWS + Slack API）。MVP 必須在 **2026-12-01** 前完成。面試日期、背景與 JD 見 `docs/private/context.md`（不進 git，不公開）。
 
 ## 開工前
 
@@ -28,7 +28,7 @@
 - 範圍與實作順序：docs/roadmap.md
 - 需求正本：docs/frd.md（以 FR-ID 標示），實作前先讀對應段落
 - 架構決策：docs/adr/
-- 專案背景與 JD：docs/context.md
+- 專案背景與 JD：docs/private/context.md（不進 git）
 - 協作偏好：docs/collaboration.md
 - 文件格式規範：docs/conventions/doc.md（寫文件前先讀）
 - Git 規範：docs/conventions/git.md（commit 前先讀）

@@ -1,12 +1,12 @@
 # 交接文件
 
-> 格式固定為以下五段，更新時機見 `CLAUDE.md`。專案背景見 `docs/context.md`，協作方式見 `docs/collaboration.md`。
+> 格式固定為以下五段，更新時機見 `CLAUDE.md`。專案背景見 `docs/private/context.md`（不進 git），協作方式見 `docs/collaboration.md`。
 > 「上次完成」只保留最近一次 session 的成果，更新時覆寫；更早的歷史看 `git log`。
 > 最後更新：2026-11-29
 
 ## 目前階段（MVP / Phase 2）
 
-**MVP**：roadmap 步驟 0〜5 完成，表單 → Sheet → Slack 承認按鈕 → 結果通知已實測通過。剩步驟 6（Demo 準備）。MVP 期限 2026-12-01，面試 Demo 2026-12-02 16:00。範圍與順序見 `docs/roadmap.md`。
+**MVP**：roadmap 步驟 0〜5 完成，表單 → Sheet → Slack 承認按鈕 → 結果通知已實測通過。剩步驟 6（Demo 準備）。MVP 期限 2026-12-01，面試日期見 `docs/private/context.md`。範圍與順序見 `docs/roadmap.md`。
 
 ## 上次完成（引用 FRD 編號）
 
@@ -44,12 +44,17 @@
 2026-11-29 session：
 - 步驟 6-1：新增 `demo.js`（試算表選單「デモ → データをリセット」＋確認對話框，清除申請、承認記録、表單回覆），mock 測過 4 種情境（編輯器執行時不刪資料、取消、執行、空資料再執行）。決定不刪 Slack 舊訊息（Demo 改用新 channel 或錄影）。為擋下重設後編號重複的舊按鈕，`doPost` 加上「被點擊訊息的 `ts`（`container.message_ts`，已查 Slack 官方文件）須與『申請』存的 ts 一致」的檢查，mock 測過 8 種情境。Haru review 通過，Claude 已 `clasp push --force`（本機 manifest 未改仍出現「Skipping push.」，規則已更新於 `docs/conventions/git.md` §4）。Haru 部署新版本並實測通過：「デモ」選單、重設（清除與保留範圍）、重設後舊訊息按鈕被拒、新訊息正常承認（`ok: B-20261129-001 承認`）→ 6-1 完成
 - 決定：GAS 程式碼的型別檢查列為 Phase 2（`docs/roadmap.md` Phase 2 第 7 項），MVP 維持純 JS。建議做法為 `// @ts-check` + JSDoc，不改 push 流程
+- 步驟 6-2：不寫程式（不做預填連結、不放過去的申請）。三個情境＝未達門檻（新竹店 COACH 財布 NT$8,000）、承認（台北本店 LV バッグ NT$45,000）、交渉（台中店 ROLEX 時計 NT$380,000）；申請者與審批人用 Haru 兩個 Slack 帳號（第二個＝店員，主帳號＝審批人）。成員識別碼取錯導致 @提及異常，改從通知 channel 取得後正常，取得方式與症狀寫進 `gas/approval/README.md` §4（官方文件無法解釋同一 workspace 出現兩個識別碼）
+- 步驟 6-3：`docs/demo.md`（5 分鐘、播放無聲錄影並現場講解、中日對照，確認後可能改為只有日文）。面試 Q&A 放 `docs/private/qa.md`（`docs/private/` 不進 git）
+- 步驟 6-4：簡報與錄影由 Haru 自行製作；錄影只存在 Haru 的電腦
+- 步驟 6-5：根目錄 `README.md`（中日對照，簡短說明 AI 協作，不放錄影連結與截圖）
+- 步驟 6-6（公開準備，Haru 授權執行 1〜4）：備份整個 repo 到 `MyProjects/demo_retail_system-backup-2026-11-29`；`docs/context.md` 移到 `docs/private/context.md`（不進 git），更新所有引用；各文件刪去面試日期（舊 commit 內的保留，Haru 決定），FRD 升為 v0.3
 
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. roadmap 步驟 6：Demo 準備。6-1 `resetDemoData` 完成。6-2 決定（2026-11-29）：不寫程式（不做預填連結、不放過去的申請）；三個情境＝未達門檻（新竹店 COACH 財布 NT$8,000）、承認（台北本店 LV バッグ NT$45,000）、交渉（台中店 ROLEX 時計 NT$380,000）；不另取虛構人名，申請者與審批人直接用 Haru 兩個 Slack 帳號的名稱（第二個帳號＝店員，主帳號＝審批人）。情境寫進 6-3 的 `docs/demo.md`。第二個帳號的 @提及顯示為「私人使用者資訊」，原因是識別碼取錯：先是複製到其他 workspace 的，接著在同一 workspace 的成員個人畫面取得的也不對（顯示純文字 `@XXXXXX`），改從通知 channel 點該成員取得後才正常。官方文件無法解釋同一 workspace 出現兩個識別碼，取得方式與症狀已寫進 `gas/approval/README.md` §4。@提及顯示正常 → 6-2 完成。6-3 決定：Demo 以 5 分鐘為準、播放無聲錄影並現場講解；已寫 `docs/demo.md`（中日對照）草稿，待 Haru review 與日文檢查。面試 Q&A 放 `docs/private/qa.md`（`docs/private/` 已加入 `.gitignore`，不公開）。簡報與錄影（6-4）由 Haru 自行製作；6-5 決定：README 簡短說明 AI 協作；錄影只存在 Haru 的電腦，README 不放連結；不放截圖。已寫根目錄 `README.md`（中日對照，不含面試日期與公司名稱）草稿，待 Haru review 與日文檢查。2026-11-28 決定：做 `resetDemoData()`；「非審批人被拒」不現場展示，時間允許時錄進錄影備案；Demo 腳本 `docs/demo.md` 先中日對照，確認後可能改為只有日文；要做簡報（Google Slides）
-2. 面試前把 repo 推上 GitHub（2026-11-28 決定）；push 前掃描完整 git 歷史有無 ID 與憑證。公開範圍（2026-11-29 決定，b1）：push 前才做——`docs/context.md` 移出 git 並改寫歷史清除（先備份整個 repo）；各文件刪去面試日期，必要時改寫為「距面試 n 天」之類的相對說法；代號 Haru 保留（GitHub 使用者名稱本來就看得到）。日期只改最新版，舊 commit 內的日期不清除（Haru 決定）
-3. Haru 檢查日文用詞（待決 #6）。GitHub Issues / Projects 維持 Phase 2；MVP 完成後再決定要不要補幾張 Done 的 Issue
+1. 6-6 公開準備：改寫 git 歷史清除 `docs/context.md`、掃描完整歷史有無 ID／憑證／公司名稱 → Haru 建立 GitHub repo → 經 Haru 同意後 push
+2. Haru 製作簡報與錄影（照 `docs/demo.md`），並檢查日文用詞（`README.md`、`docs/demo.md`、待決 #6）
+3. GitHub Issues / Projects 維持 Phase 2；MVP 完成後再決定要不要補幾張 Done 的 Issue
 
 ## 卡關與待決事項（需要我決定的事放這裡）
 

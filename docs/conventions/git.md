@@ -54,7 +54,7 @@ recorded only, without an approval message.
 | 階段 | 做法 | 理由 |
 |---|---|---|
 | MVP | 直接在 `main` commit | 一個人開發、尚未設定 remote 與 Issues，分支只會增加負擔 |
-| Phase 2 | 一張 Issue 一個分支（`feat/fr-b4-escalation`），一個 PR 對應一張 Issue | 對應 `docs/context.md` §3 的 Issues / Projects 流程 |
+| Phase 2 | 一張 Issue 一個分支（`feat/fr-b4-escalation`），一個 PR 對應一張 Issue | 對應 GitHub Issues / Projects 的進度管理流程 |
 
 ---
 
