@@ -120,6 +120,7 @@ const REPLIES = {
   NOT_APPROVER: '承認権限がありません。',
   ALREADY_DONE: 'この申請は処理済みです。',
   NOT_FOUND: '申請が見つかりません。',
+  STALE_MESSAGE: 'このメッセージは古いため処理できません。最新の承認依頼から操作してください。',
   ERROR: 'エラーが発生しました。もう一度お試しください。',
 };
 
@@ -132,3 +133,14 @@ function columnMap_(headers, names) {
   });
   return map;
 }
+
+/** Spreadsheet menu for running the demo (Japanese only, MVP). */
+const DEMO_MENU = {
+  MENU: 'デモ',
+  RESET_ITEM: 'データをリセット',
+  RESET_TITLE: 'データをリセット',
+  RESET_CONFIRM: '「申請」「承認記録」とフォームの回答をすべて削除します。\n'
+    + '「設定」「承認者」「スタッフ」、フォーム、Slack のメッセージは残ります。\n'
+    + '元に戻すには、スプレッドシートの変更履歴を使ってください。\n\n実行しますか？',
+  RESET_DONE: 'リセットしました。',
+};

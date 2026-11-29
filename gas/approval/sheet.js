@@ -61,6 +61,7 @@ function findRequest_(id) {
         amount: r[c.AMOUNT - 1],
         needsApproval: r[c.NEEDS_APPROVAL - 1] === NEEDS_APPROVAL.YES,
         status: r[c.STATUS - 1],
+        slackTs: String(r[c.SLACK_TS - 1]),
       },
     };
   }

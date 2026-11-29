@@ -42,12 +42,13 @@
 - Haru 設定 `SLACK_VERIFICATION_TOKEN`、部署 Web App、填 Request URL，實測按下「交渉」：`showLastDoPost` 顯示 `hasToken: true`、`outcome: ok … 要交渉` → roadmap 步驟 5 完成。待決 #1（`token` 仍有送出，已補記於 ADR-000）與 #3（`doPost` 內 `getActiveSpreadsheet()` 可用）同時解決
 
 2026-11-29 session：
+- 步驟 6-1：新增 `demo.js`（試算表選單「デモ → データをリセット」＋確認對話框，清除申請、承認記録、表單回覆），mock 測過 4 種情境（編輯器執行時不刪資料、取消、執行、空資料再執行）。決定不刪 Slack 舊訊息（Demo 改用新 channel 或錄影）。為擋下重設後編號重複的舊按鈕，`doPost` 加上「被點擊訊息的 `ts`（`container.message_ts`，已查 Slack 官方文件）須與『申請』存的 ts 一致」的檢查，mock 測過 8 種情境。Haru review 通過，Claude 已 `clasp push --force`（本機 manifest 未改仍出現「Skipping push.」，規則已更新於 `docs/conventions/git.md` §4）。Haru 部署新版本並實測通過：「デモ」選單、重設（清除與保留範圍）、重設後舊訊息按鈕被拒、新訊息正常承認（`ok: B-20261129-001 承認`）→ 6-1 完成
 - 決定：GAS 程式碼的型別檢查列為 Phase 2（`docs/roadmap.md` Phase 2 第 7 項），MVP 維持純 JS。建議做法為 `// @ts-check` + JSDoc，不改 push 流程
 
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. roadmap 步驟 6：Demo 準備。2026-11-28 決定：做 `resetDemoData()`；「非審批人被拒」不現場展示，時間允許時錄進錄影備案；Demo 腳本 `docs/demo.md` 先中日對照，確認後可能改為只有日文；要做簡報（Google Slides）
-2. 面試前把 repo 推上 GitHub（2026-11-28 決定）；push 前掃描完整 git 歷史有無 ID 與憑證。公開範圍（2026-11-29 決定，b1）：push 前才做——`docs/context.md` 移出 git 並改寫歷史清除（先備份整個 repo）；各文件刪去面試日期，必要時改寫為「距面試 n 天」之類的相對說法；代號 Haru 保留（GitHub 使用者名稱本來就看得到）。舊 commit 內的日期是否一併清除待 Haru 決定
+1. roadmap 步驟 6：Demo 準備。6-1 `resetDemoData` 完成，下一個是 6-2 樣本資料。2026-11-28 決定：做 `resetDemoData()`；「非審批人被拒」不現場展示，時間允許時錄進錄影備案；Demo 腳本 `docs/demo.md` 先中日對照，確認後可能改為只有日文；要做簡報（Google Slides）
+2. 面試前把 repo 推上 GitHub（2026-11-28 決定）；push 前掃描完整 git 歷史有無 ID 與憑證。公開範圍（2026-11-29 決定，b1）：push 前才做——`docs/context.md` 移出 git 並改寫歷史清除（先備份整個 repo）；各文件刪去面試日期，必要時改寫為「距面試 n 天」之類的相對說法；代號 Haru 保留（GitHub 使用者名稱本來就看得到）。日期只改最新版，舊 commit 內的日期不清除（Haru 決定）
 3. Haru 檢查日文用詞（待決 #6）。GitHub Issues / Projects 維持 Phase 2；MVP 完成後再決定要不要補幾張 Done 的 Issue
 
 ## 卡關與待決事項（需要我決定的事放這裡）

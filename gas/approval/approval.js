@@ -6,6 +6,7 @@
  *   1. payload.token matches the verification token
  *   2. the clicker is in the 承認者 sheet
  *   3. the request is still 承認待ち (no double approval)
+ * Also, the clicked message must be the one recorded for the request (stale buttons).
  * Everything runs before doPost returns, inside Slack's 3-second window.
  */
 function doPost(e) {
@@ -60,6 +61,13 @@ function handleAction_(payload) {
     if (!found) {
       replyEphemeral_(payload, REPLIES.NOT_FOUND);
       return 'rejected: request not found ' + requestId;
+    }
+    // The button must be on the message recorded for this request. Request IDs restart
+    // after resetDemoData, so an older message can carry the same ID as a new request.
+    const clickedTs = (payload.container && payload.container.message_ts) || (payload.message && payload.message.ts);
+    if (!clickedTs || String(clickedTs) !== found.request.slackTs) {
+      replyEphemeral_(payload, REPLIES.STALE_MESSAGE);
+      return 'rejected: stale message for ' + requestId;
     }
     // Check 3.
     if (found.request.status !== STATUS.PENDING) {

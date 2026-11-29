@@ -90,6 +90,19 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 | `form.js` | `setupForm()`：建立表單、同步下拉選項、安裝送出觸發器。`handleFormSubmit()`：產生申請編號、判斷是否需審批、寫入「申請」，再發 Slack 通知（FR-B1、FR-B2） |
 | `slack.js` | Slack Web API 呼叫、`response_url` 回覆、訊息內容（日文）。`testSlack()`：測試 token 與 channel |
 | `approval.js` | `doPost()`：接收按鈕點擊，驗證後寫入承認記録、更新原訊息、通知申請者（FR-B3）。`showLastDoPost()`：查看最後一次點擊的處理結果 |
+| `demo.js` | `onOpen()`：在試算表加上「デモ」選單。`resetDemoData()`：清除「申請」「承認記録」與表單回覆，供 Demo 前重設 |
+
+### Demo 前重設（`resetDemoData`）
+
+| 清除 | 保留 |
+|---|---|
+| 「申請」「承認記録」的資料列（標題與欄位格式保留） | 「設定」「承認者」「スタッフ」 |
+| 表單本身的回覆、試算表中接收該表單回覆的工作表的資料列 | 表單、觸發器 |
+| 指令碼屬性 `LAST_DOPOST` | 其他指令碼屬性、Slack 上的訊息 |
+
+- 只能從試算表選單「デモ → データをリセット」執行，按確認對話框的 OK 才清除。在編輯器裡執行時，`getUi()` 會在刪除前出錯停止
+- 無法復原；必要時以試算表的「版本記錄」還原
+- **Slack 上的舊承認依頼訊息不會刪除，按鈕仍在。** 重設後申請編號從 001 重新開始，同一天內舊訊息的編號可能和新申請相同。`doPost` 會比對訊息 `ts`，按到舊按鈕只會收到「このメッセージは古いため…」，不會處理到新申請。想讓頻道看起來乾淨時，Demo 改用新 channel（改「設定」的通知チャンネル）
 
 ### 按鈕點擊的處理（`doPost`，ADR-000 選項 A）
 
@@ -97,12 +110,14 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 click --> doPost
   1. payload.token == SLACK_VERIFICATION_TOKEN   else ephemeral "検証できませんでした"
   2. clicker in 承認者 sheet                      else ephemeral "承認権限がありません"
+  -  clicked message ts == 申請 Slackメッセージ     else ephemeral "このメッセージは古いため…"
   3. 申請 status is 承認待ち (under script lock)   else ephemeral "処理済みです"
   4. 申請 status <- 承認/却下/要交渉, append 承認記録
   5. response_url: replace original (buttons gone, shows decision, decider, time)
   6. chat.postMessage: @applicant with the decision
 ```
 
+- 被點擊訊息的 `ts`（payload 的 `container.message_ts`，備用 `message.ts`）必須和「申請」存的 Slackメッセージ一致，否則視為舊訊息拒絕。用來擋下 `resetDemoData` 後編號重複的舊按鈕；payload 沒有 `ts` 時也拒絕
 - `token` 欄位不存在時一律拒絕（fail closed）。`showLastDoPost` 的 `hasToken` 會顯示 Slack 是否有送這個欄位
 - `doPost` 的 log 在「執行項目」看不到（spike 發現），最後一次結果存在指令碼屬性 `LAST_DOPOST`
 
@@ -147,3 +162,4 @@ click --> doPost
    - 之後改程式：部署 → 管理部署作業 → 編輯 → 新版本（網址不變）
 10. Slack App → Socket Mode 關閉 → Interactivity & Shortcuts 開啟，Request URL 填 `/exec` 網址
 11. 送出達門檻的申請 → 按按鈕 → 在編輯器執行 `showLastDoPost` 確認結果
+12. 重新整理試算表，出現「デモ」選單。第一次執行「データをリセット」時會要求授權
