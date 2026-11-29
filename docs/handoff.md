@@ -6,7 +6,7 @@
 
 ## 目前階段（MVP / Phase 2）
 
-**MVP**：roadmap 步驟 0〜5 完成，表單 → Sheet → Slack 承認按鈕 → 結果通知已實測通過。剩步驟 6（Demo 準備）。MVP 期限 2026-12-01，面試日期見 `docs/private/context.md`。範圍與順序見 `docs/roadmap.md`。
+**MVP**：roadmap 步驟 0〜5 完成，表單 → Sheet → Slack 承認按鈕 → 結果通知已實測通過。步驟 6 的 6-1〜6-3、6-5、6-6 完成，repo 已公開在 GitHub；只剩 Haru 自行製作的簡報與錄影。MVP 期限 2026-12-01，面試日期見 `docs/private/context.md`。範圍與順序見 `docs/roadmap.md`。
 
 ## 上次完成（引用 FRD 編號）
 
@@ -48,12 +48,12 @@
 - 步驟 6-3：`docs/demo.md`（5 分鐘、播放無聲錄影並現場講解、中日對照，確認後可能改為只有日文）。面試 Q&A 放 `docs/private/qa.md`（`docs/private/` 不進 git）
 - 步驟 6-4：簡報與錄影由 Haru 自行製作；錄影只存在 Haru 的電腦
 - 步驟 6-5：根目錄 `README.md`（中日對照，簡短說明 AI 協作，不放錄影連結與截圖）
-- 步驟 6-6（公開準備，Haru 授權執行 1〜4）：備份整個 repo 到 `MyProjects/demo_retail_system-backup-2026-11-29`；`docs/context.md` 移到 `docs/private/context.md`（不進 git），更新所有引用；各文件刪去面試日期（舊 commit 內的保留，Haru 決定），FRD 升為 v0.3
+- 步驟 6-6 完成：Haru push 到 GitHub，確認遠端 `main` 與本機一致（`5ee43ad`），遠端沒有 `docs/private/`、`.clasp.json`。Claude 的 push 曾因 Git Credential Manager 存的舊憑證失效而失敗，由 Haru 清除後自行 push。公開準備（Haru 授權執行）：備份整個 repo 到 `MyProjects/demo_retail_system-backup-2026-11-29`；`docs/context.md` 移到 `docs/private/context.md`（不進 git），更新所有引用；各文件刪去面試日期（舊 commit 內的保留，Haru 決定），FRD 升為 v0.3
 
 ## 進行中 / 下一步（最多 3 項，依優先順序）
 
-1. 6-6 公開準備：已用 `git filter-branch` 從全部 23 個 commit 清除 `docs/context.md`（commit hash 全部改變，舊物件已 gc），完整歷史掃描無 token／ID／網址／公司名稱。作者資訊（原為個人 Gmail）已依 Haru 指定，全部改寫為 `Haru` ＋ GitHub noreply 地址，本 repo 的 `user.name`／`user.email` 也已設定（只限本 repo）。下一步：Haru 在 GitHub 建立 repo（空的，不要勾 README／.gitignore）→ 設定 remote → 經 Haru 同意後 push
-2. Haru 製作簡報與錄影（照 `docs/demo.md`），並檢查日文用詞（`README.md`、`docs/demo.md`、待決 #6）
+1. Haru 製作簡報與錄影（照 `docs/demo.md`），完成後 roadmap 步驟 6 即全部完成
+2. Haru 檢查日文用詞（`README.md`、`docs/demo.md`、待決 #6），修改後 commit 並 push
 3. GitHub Issues / Projects 維持 Phase 2；MVP 完成後再決定要不要補幾張 Done 的 Issue
 
 ## 卡關與待決事項（需要我決定的事放這裡）
@@ -84,4 +84,4 @@
 | MVP：Slack App | `store-ops-approval`，已建立並加入通知 channel。Bot scope `chat:write`；Socket Mode 關閉、Interactivity 已填 Request URL |
 | MVP：指令碼屬性 | `SLACK_BOT_TOKEN`、`SLACK_VERIFICATION_TOKEN`（已設定）、`FORM_ID`（`setupForm` 自動寫入）、`LAST_DOPOST`（`doPost` 自動寫入） |
 | MVP：憑證位置 | GAS 指令碼屬性（見上一列），不進 repo |
-| Git | 本機 repo，分支 `main`，尚未設定 remote（GitHub） |
+| Git | 分支 `main`，remote `origin` 為 GitHub public repo（`HaruYQing/store-ops-hub`）。作者身分只在本 repo 設定為 Haru＋noreply 地址。改寫前的備份在 `MyProjects/demo_retail_system-backup-2026-11-29`（含個人 Gmail 與 `docs/context.md` 的舊歷史，不要 push） |

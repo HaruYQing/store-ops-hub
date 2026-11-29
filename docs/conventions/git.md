@@ -41,6 +41,7 @@ recorded only, without an approval message.
 
 - **commit 前先問 Haru**，除非 Haru 在該次指示中明確要求 commit
 - session 結束前問 Haru 要不要 commit；沒有 commit 的話，在 `docs/handoff.md`「目前階段」註明「有未 commit 的變更」
+- **push 到 GitHub（public repo）前也要先問 Haru**；push 前掃描要送出的 commit 有無憑證與 ID
 - 一個 commit 只做一件有意義的事（一條需求、一個決策、一次文件整理）
 - 和該變更相關的 `docs/handoff.md` 更新，放在同一個 commit
 - commit 前確認沒有憑證（NFR-06）：token、Signing Secret、Web App `/exec` URL 都不能進 repo
@@ -53,7 +54,7 @@ recorded only, without an approval message.
 
 | 階段 | 做法 | 理由 |
 |---|---|---|
-| MVP | 直接在 `main` commit | 一個人開發、尚未設定 remote 與 Issues，分支只會增加負擔 |
+| MVP | 直接在 `main` commit | 一個人開發、尚未設定 Issues，分支只會增加負擔 |
 | Phase 2 | 一張 Issue 一個分支（`feat/fr-b4-escalation`），一個 PR 對應一張 Issue | 對應 GitHub Issues / Projects 的進度管理流程 |
 
 ---
