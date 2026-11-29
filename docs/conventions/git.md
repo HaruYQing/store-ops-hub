@@ -72,7 +72,7 @@ recorded only, without an approval message.
 - **push 前，Haru 先關掉所有 GAS 編輯器分頁；push 後再重新打開。** push 前就開著的分頁若再存檔，會用舊程式碼蓋掉剛 push 的內容（2026-11-28 實際發生：`approval.js` 消失、程式碼退回前一版）
 - 不在 GAS 編輯器裡直接改程式碼，repo 是正本
 - push 只更新 GAS 的 HEAD；Slack 呼叫的 `/exec` 要部署新版本後才會改變
-- `appsscript.json` 有變更時，`clasp push` 會詢問是否覆蓋，非互動模式下會顯示「Skipping push.」並略過。確認 manifest 的變更已經過 review 後，改用 `clasp push --force`
+- 本機與線上的 `appsscript.json` 不同時，`clasp push` 會詢問是否覆蓋，非互動模式下會顯示「Skipping push.」並略過。本機的 manifest 沒改，也可能遇到（2026-11-29 實際發生，推測是 Haru 在編輯器部署後，線上的 manifest 被改寫）。用 `git diff appsscript.json` 確認本機 manifest 沒有未經 review 的變更後，改用 `clasp push --force`
 
 ---
 
