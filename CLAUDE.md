@@ -1,6 +1,6 @@
 # Store Ops Hub
 
-面試用作品集：模擬二手連鎖店的營運自動化（GWS + Slack API）。MVP 必須在 **2026-12-01** 前完成。面試日期、背景與 JD 見 `docs/private/context.md`（不進 git，不公開）。
+作品集：模擬二手連鎖店的營運自動化（GWS + Slack API）。MVP 已於 2026-12-01 完成，面試已結束，目前進行 Phase 2。背景與 JD 見 `docs/private/context.md`（不進 git，不公開）。
 
 ## 開工前
 
@@ -9,7 +9,7 @@
 
 ## 工作規則
 
-- 目前只做 MVP。Phase 2 項目的**程式碼和文件都不要動手**（例如正式 ADR-001〜003、`docs/design.md`），除非 Haru 指示。各需求的階段見 `docs/frd.md` 每條需求的「フェーズ ／ 階段」列，範圍與順序見 `docs/roadmap.md`
+- 目前進行 Phase 2-1（模組 B 擴充：52 家門市、4 區、案件化批量登記），範圍與步驟見 `docs/roadmap.md`「Phase 2-1 實作順序」。roadmap 上其他 Phase 2 項目的**程式碼和文件都不要動手**（例如正式 ADR-001〜003、`docs/design.md`），除非 Haru 指示。各需求的階段見 `docs/frd.md` 每條需求的「フェーズ ／ 階段」列
 - `spikes/` 的程式碼是用完即丟的實驗，不延用為 MVP 的產品程式碼
 - 每完成一個有意義的段落（一條需求、一個決策、遇到卡關），以及 session 結束前，都要更新 `docs/handoff.md`，並維持它的固定五段格式
   - 「上次完成」只保留最近一次 session 的成果，覆寫舊內容；更早的歷史看 `git log`
