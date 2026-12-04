@@ -60,7 +60,7 @@
 
 ## 2. Phase 2（MVP 之後）
 
-優先順序：先補完 B，再做 A，最後做 C。理由：JD 的核心是 GWS + Slack API，B 技術含量最高、是面試主打；Zapier/Make（C）屬加分條件。
+優先順序：先補完 B，再做 A，最後做 C。理由：JD 的核心是 GWS + Slack API，B 技術含量最高、是作品集主打；Zapier/Make（C）屬加分條件。
 
 | 順序 | 項目 | 對應 |
 |---|---|---|

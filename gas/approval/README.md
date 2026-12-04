@@ -25,7 +25,7 @@ Google Form --> [form responses]   raw, Google-managed, never edited by code
 
 ## 2. 工作表
 
-工作表名稱與欄位標題用**日文**（面試以日文進行）。程式碼只透過 `config.js` 的 `SHEETS`、`COLUMNS` 存取，改標題時只改那裡。
+工作表名稱與欄位標題用**日文**（作品集以日系企業為主要展示對象）。程式碼只透過 `config.js` 的 `SHEETS`、`COLUMNS` 存取，改標題時只改那裡。
 
 ### 申請（每筆申請一列，保存目前狀態）
 

@@ -12,7 +12,7 @@
 | `docs/adr/*.md` | 中日對照 | 同上，ADR 是選型能力的核心證據 |
 | `docs/design.md` | 未定（傾向與 ADR 相同） | 撰寫前先問 Haru |
 | `README.md` | 中日對照 | 專案入口 |
-| `docs/demo.md` | 中日對照（確認後可能改為只有日文） | 面試時照著講的 Demo 腳本 |
+| `docs/demo.md` | 中日對照（確認後可能改為只有日文） | 展示作品時照著講的 Demo 腳本 |
 | `docs/private/` | 不限 | 不進 git（`.gitignore`），放不公開的內容：專案背景與 JD（`context.md`）、面試 Q&A（`qa.md`） |
 | `docs/roadmap.md`、`docs/handoff.md`、`docs/collaboration.md`、`docs/conventions/git.md`、本文件 | 繁體中文 | 內部工作文件 |
 | `gas/*/README.md` | 繁體中文（工作表名稱、欄位等畫面上的文字照實際的日文寫） | 內部實作說明 |
@@ -82,7 +82,7 @@
     ├─ design.md         <- Phase 2
     └─ adr/
         │
-        │ one-way sync before interview (repo -> Google, never reverse)
+        │ one-way sync before sharing (repo -> Google, never reverse)
         ▼
  Google Docs (read-only copy, header says "generated, do not edit" + git tag)
 
